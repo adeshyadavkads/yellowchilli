@@ -84,9 +84,6 @@ function show(first) {
   $('t').innerHTML = letters(t.n);
   $('pl').innerHTML = plateHTML(t);
   $('floats').innerHTML = floats(t);
-  $('dots').innerHTML = T.map(function (_, k) {
-    return '<u data-i="' + k + '" class="' + (k == i ? 'on' : '') + '"></u>';
-  }).join('');
   if (first) return;
   $('t').classList.add('enter');
   $('pl').classList.add('enter');
@@ -127,7 +124,6 @@ function prog() {
 
 function onScroll() {
   var p = prog();
-  $('pg').style.width = (p * 100) + '%';
   go(Math.min(T.length - 1, Math.floor(p * T.length)));
   var gal = $('gallery'), gt = $('galTrack');
   if (gal && gt) {
@@ -142,9 +138,14 @@ function jump(n) {
   scrollTo({ top: $('sc').offsetTop + (n + .5) / T.length * span(), behavior: 'smooth' });
 }
 
-$('dots').onclick = function (e) { if (e.target.dataset.i !== undefined) jump(+e.target.dataset.i); };
+$('prev').onclick = function () { jump((i - 1 + T.length) % T.length); };
+$('next').onclick = function () { jump((i + 1) % T.length); };
 document.querySelectorAll('[data-scroll]').forEach(function (el) {
   el.onclick = function () {
+    if (el.parentElement && el.parentElement.tagName === 'NAV') {
+      document.querySelectorAll('nav > span').forEach(function (s) { s.classList.remove('on'); });
+      el.classList.add('on');
+    }
     var t = document.querySelector(el.dataset.scroll);
     if (t) t.scrollIntoView({ behavior: 'smooth' });
   };
@@ -166,3 +167,25 @@ setTimeout(function () {
   var ld = $('loader');
   if (ld) ld.classList.add('hide');
 }, 2400);
+
+var statsEl = document.querySelector('.about-stats');
+if (statsEl && 'IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    obs.disconnect();
+    statsEl.querySelectorAll('[data-count]').forEach(function (el) {
+      var target = +el.dataset.count;
+      var sfx = el.dataset.suffix || '';
+      var start = performance.now();
+      var dur = 1400;
+      function tick(now) {
+        var t = Math.min(1, (now - start) / dur);
+        var ease = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * ease) + sfx;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.35 });
+  obs.observe(statsEl);
+}
