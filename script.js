@@ -13,7 +13,7 @@ var T = [
     round: false,
     price: '$24',
     d: 'Royal Indian thali with rich curries, raita, soft rotis, gulab jamun & crispy garnish.',
-    fl: ['redchilli', 'garlic', 'staranise', 'cilantro', 'redchilli', 'garlic']
+    fl: ['redchilli', 'garlic', 'cilantro', 'onion', 'staranise', 'yellowchilli']
   },
   {
     n: 'BIRYANI',
@@ -21,7 +21,7 @@ var T = [
     round: false,
     price: '$22',
     d: 'Saffron basmati rice, roasted cashews, crispy shallots, whole spices & fresh mint.',
-    fl: ['yellowchilli', 'staranise', 'cilantro', 'onion', 'garlic', 'staranise']
+    fl: ['staranise', 'yellowchilli', 'cilantro', 'onion', 'garlic', 'staranise']
   },
   {
     n: 'CHILLIWOK',
@@ -61,7 +61,7 @@ function plateHTML(t) {
   return '<img src="' + t.img + '" alt="' + t.n + '"' + (t.round ? ' class="round"' : '') + '>';
 }
 
-var P = [[10, 26, 9.5], [78, 16, 8.5], [83, 62, 8.5], [8, 68, 8], [26, 17, 7], [68, 74, 8]];
+var P = [[46, 20, 7.5], [82, 18, 8], [86, 62, 8], [48, 68, 7.5], [64, 14, 6.5], [70, 75, 7.5]];
 
 function floats(t) {
   var h = '', r = rnd(5 + i);
@@ -82,16 +82,21 @@ function letters(n) {
 function show(first) {
   var t = T[i];
   $('t').innerHTML = letters(t.n);
+  $('heroDesc').textContent = t.d;
   $('pl').innerHTML = plateHTML(t);
   $('floats').innerHTML = floats(t);
   if (first) return;
   $('t').classList.add('enter');
   $('pl').classList.add('enter');
+  $('heroDesc').classList.add('enter');
+  $('heroCta').classList.add('enter');
   void $('t').offsetWidth;
   requestAnimationFrame(function () {
     $('t').classList.remove('enter');
     $('pl').classList.remove('enter');
     $('floats').classList.remove('out');
+    $('heroDesc').classList.remove('enter');
+    $('heroCta').classList.remove('enter');
   });
 }
 
@@ -101,9 +106,13 @@ function go(n) {
   $('t').classList.add('exit');
   $('pl').classList.add('exit');
   $('floats').classList.add('out');
+  $('heroDesc').classList.add('exit');
+  $('heroCta').classList.add('exit');
   setTimeout(function () {
     $('t').classList.remove('exit');
     $('pl').classList.remove('exit');
+    $('heroDesc').classList.remove('exit');
+    $('heroCta').classList.remove('exit');
     i = n;
     show(false);
     setTimeout(function () {

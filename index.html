@@ -11,12 +11,8 @@ html,body{margin:0}
 body{background:var(--page);color:var(--ink);font-family:'Poppins','Futura','Century Gothic',system-ui,sans-serif}
 .scroller{height:400vh;position:relative}
 .about{max-width:1600px;margin:0 auto;padding:96px 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center;background:#faf7f0;box-shadow:0 0 0 100vmax #faf7f0;clip-path:inset(0 -100vmax)}
-.about-vis{position:relative;display:grid;place-items:center;padding:32px}
-.about-plate{width:min(100%,420px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 22px 34px rgba(0,0,0,.18))}
-.about-ing{position:absolute;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.16))}
-.about-ing.i1{width:76px;top:6%;left:10%;transform:rotate(-20deg)}
-.about-ing.i2{width:70px;bottom:10%;right:8%;transform:rotate(18deg)}
-.about-ing.i3{width:64px;top:12%;right:12%;transform:rotate(14deg)}
+.about-vis{position:relative}
+.about-plate{width:100%;height:clamp(320px,34vw,460px);border-radius:7px;object-fit:cover;display:block;box-shadow:0 22px 44px rgba(0,0,0,.14)}
 .about-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#cc1118;margin-bottom:14px}
 .about-eyebrow::before{content:'';width:24px;height:2px;background:#eab308}
 .about-copy h2{font-size:clamp(30px,4vw,52px);line-height:1.12;margin:0 0 18px;letter-spacing:-.02em}
@@ -44,13 +40,13 @@ body{background:var(--page);color:var(--ink);font-family:'Poppins','Futura','Cen
   .menu{padding:64px 20px}
   .menu-grid{grid-template-columns:1fr}
 }
-.specials{position:relative;width:100%;height:50vh;min-height:400px;box-sizing:border-box;overflow:hidden;display:grid;place-items:center;padding:56px 24px;color:#fff;text-align:center;background:radial-gradient(circle at center,rgba(0,0,0,.58),rgba(0,0,0,.25)),url('images/special-bg.jpg') center/cover no-repeat fixed}
-.specials-inner{position:relative;z-index:2;max-width:760px;text-shadow:0 2px 16px rgba(0,0,0,.65)}
-.specials-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ffd43b;margin-bottom:14px}
-.specials-inner h2{font-size:clamp(32px,5vw,60px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}
-.specials-inner p{font-size:16px;line-height:1.75;color:rgba(255,255,255,.88);margin:0 auto 28px;max-width:620px}
+.specials{position:relative;width:100%;height:50vh;min-height:400px;box-sizing:border-box;overflow:hidden;display:grid;place-items:center;padding:56px 24px;color:#18181b;text-align:center;background:radial-gradient(circle at center,rgba(255,255,255,.62),rgba(255,255,255,.22)),url('images/special-bg.jpg') center/cover no-repeat fixed}
+.specials-inner{position:relative;z-index:2;max-width:760px}
+.specials-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#cc1118;margin-bottom:14px}
+.specials-inner h2{font-size:clamp(32px,5vw,60px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em;color:#ff5a1f}
+.specials-inner p{font-size:16px;line-height:1.75;color:#27272a;margin:0 auto;max-width:620px}
 .specials-notes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.specials-note{padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);font-size:13px;font-weight:600}
+.specials-note{padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.78);border:1px solid rgba(24,24,27,.12);backdrop-filter:blur(6px);font-size:13px;font-weight:600;color:#18181b}
 .gal-scroller{height:260vh;position:relative;background:#f5f2eb}
 .gallery{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;box-sizing:border-box;background:#f5f2eb;padding:88px 0 40px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .gallery-head{max-width:1600px;width:100%;box-sizing:border-box;margin:0 auto 36px;padding:0 40px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
@@ -135,7 +131,7 @@ body{background:var(--page);color:var(--ink);font-family:'Poppins','Futura','Cen
 .banner{position:sticky;top:0;width:100%;max-width:1600px;margin:0 auto;height:100vh;height:100svh;min-height:420px;border-radius:0;overflow:hidden;background:#ffffff;color:#18181b}
 header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
 nav{width:100%;max-width:1600px;margin:0 auto;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;padding:calc(16px + env(safe-area-inset-top,0px)) 28px 14px;font-size:14px;gap:6px}
-nav .logo{margin-right:auto;height:clamp(34px,4.5vw,48px);width:auto;display:block}
+nav .logo{margin-right:auto;height:clamp(34px,4.5vw,60px);width:auto;display:block}
 nav > span{position:relative;padding:6px 12px;color:#52525b;cursor:pointer;transition:color .25s}
 nav > span::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:2px;background:#eab308;border-radius:2px;transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
 nav > span:hover,nav > span.on{color:#eab308;font-weight:600}
@@ -178,13 +174,21 @@ nav > span:hover::after,nav > span.on::after{transform:scaleX(1)}
   65%{opacity:1;transform:translate(4px,-6px) scale(1.06)}
   100%{opacity:0;transform:translate(8px,-12px) scale(.85)}
 }
-.title{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;z-index:1;font-weight:700;font-size:clamp(52px,15vw,240px);letter-spacing:.01em;line-height:1;white-space:nowrap}
-.title i{font-style:normal;display:inline-block;color:#18181b;text-shadow:0 4px 0 rgba(0,0,0,.06),0 14px 26px rgba(0,0,0,.1);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s}
+.hero-copy{position:absolute;left:clamp(84px,10%,160px);top:50%;transform:translateY(-50%);max-width:440px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.title{display:flex;justify-content:flex-start;font-weight:800;font-size:clamp(36px,5vw,72px);letter-spacing:.01em;line-height:1;white-space:nowrap}
+.title i{font-style:normal;display:inline-block;color:#18181b;text-shadow:0 3px 12px rgba(0,0,0,.08);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s}
 .title.enter i{transform:translateY(110%);opacity:0;filter:blur(8px)}
 .title.exit i{transform:translateY(-110%);opacity:0;filter:blur(8px)}
-.plate{position:absolute;left:50%;top:40%;width:clamp(210px,40%,600px);aspect-ratio:1;margin:calc(clamp(210px,40%,420px)/-2) 0 0 calc(clamp(210px,40%,420px)/-2);z-index:2;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;filter:drop-shadow(0 18px 28px rgba(0,0,0,.22))}
-.plate.enter{transform:translateY(70%) rotate(90deg) scale(.7);opacity:0;filter:blur(8px)}
-.plate.exit{transform:translateY(-70%) rotate(-90deg) scale(.7);opacity:0;filter:blur(8px)}
+.hero-desc{margin:0;font-size:15px;line-height:1.7;color:#52525b;transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.hero-desc.enter{opacity:0;transform:translateY(24px)}
+.hero-desc.exit{opacity:0;transform:translateY(-24px)}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:99px;border:0;background:#18181b;color:#fff;font:600 14px 'Poppins',system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s,opacity .55s .08s,transform .55s .08s cubic-bezier(.2,.8,.2,1)}
+.hero-cta.enter{opacity:0;transform:translateY(24px)}
+.hero-cta.exit{opacity:0;transform:translateY(-24px)}
+.hero-cta:hover{background:#eab308;color:#18181b}
+.plate{position:absolute;left:68%;top:50%;width:clamp(220px,34%,420px);aspect-ratio:1;margin:calc(clamp(220px,34%,420px)/-2) 0 0 calc(clamp(220px,34%,420px)/-2);z-index:2;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;filter:drop-shadow(0 18px 28px rgba(0,0,0,.22))}
+.plate.enter{transform:translateY(-70%) rotate(-90deg) scale(.7);opacity:0;filter:blur(8px)}
+.plate.exit{transform:translateY(70%) rotate(90deg) scale(.7);opacity:0;filter:blur(8px)}
 .plate img,.fl img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none}
 .plate img.round{border-radius:50%;object-fit:cover;border:6px solid rgba(255,255,255,.9)}
 #floats{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .5s}
@@ -195,8 +199,11 @@ nav > span:hover::after,nav > span.on::after{transform:scaleX(1)}
 .arrow svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .arrow.prev{left:24px}
 .arrow.next{right:24px}
-@media (max-width:640px){
+@media (max-width:768px){
   .arrow{width:38px;height:38px}
+  .hero-copy{left:24px;right:24px;top:24%;transform:none;max-width:none;align-items:center;text-align:center}
+  .title{justify-content:center;font-size:clamp(30px,8vw,46px)}
+  .plate{left:50%;top:64%}
 }
 </style>
 </head>
@@ -229,7 +236,11 @@ nav > span:hover::after,nav > span.on::after{transform:scaleX(1)}
 </header>
 <div class="scroller" id="sc">
 <div class="banner" id="b">
-  <div class="title" id="t"></div>
+  <div class="hero-copy">
+    <div class="title" id="t"></div>
+    <p class="hero-desc" id="heroDesc"></p>
+    <button class="hero-cta" id="heroCta" data-scroll="#menu">Explore Menu</button>
+  </div>
   <div class="plate" id="pl"></div>
   <div id="floats"></div>
   <button class="arrow prev" id="prev" aria-label="Previous dish"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -238,10 +249,7 @@ nav > span:hover::after,nav > span.on::after{transform:scaleX(1)}
 </div>
 <section class="about" id="about">
   <div class="about-vis">
-    <img src="images/plate-thali.png" alt="The Yellow Chilli Signature Thali" class="about-plate">
-    <img src="images/ing-yellowchilli.png" alt="" class="about-ing i1">
-    <img src="images/ing-staranise.png" alt="" class="about-ing i2">
-    <img src="images/ing-cilantro.png" alt="" class="about-ing i3">
+    <img src="images/about-hotel.jpg" alt="The Yellow Chilli Restaurant Exterior" class="about-plate">
   </div>
   <div class="about-copy">
     <div class="about-eyebrow">About Us</div>
@@ -264,23 +272,23 @@ nav > span:hover::after,nav > span.on::after{transform:scaleX(1)}
   </div>
   <div class="menu-grid" id="mgrid">
     <article class="menu-card" data-cat="tandoor">
-      <img src="images/plate-tandoori.png" alt="Tandoori Chicken Tikka" class="menu-img">
+      <img src="images/menu-tandoori.jpg" alt="Tandoori Chicken Tikka" class="menu-img">
       <div class="menu-body"><div class="menu-top"><h3>Tandoori Chicken Tikka</h3></div></div>
     </article>
     <article class="menu-card" data-cat="curry">
-      <img src="images/plate-thali.png" alt="Royal Indian Thali" class="menu-img">
+      <img src="images/menu-thali.jpg" alt="Royal Indian Thali" class="menu-img">
       <div class="menu-body"><div class="menu-top"><h3>Royal Indian Thali</h3></div></div>
     </article>
     <article class="menu-card" data-cat="biryani">
-      <img src="images/plate-biryani.png" alt="Saffron Dum Biryani" class="menu-img">
+      <img src="images/menu-biryani.jpg" alt="Saffron Dum Biryani" class="menu-img">
       <div class="menu-body"><div class="menu-top"><h3>Saffron Dum Biryani</h3></div></div>
     </article>
     <article class="menu-card" data-cat="wok">
-      <img src="images/plate-chilliwok.png" alt="Crispy Chilli Paneer" class="menu-img">
+      <img src="images/menu-chilli.jpg" alt="Crispy Chilli Paneer" class="menu-img">
       <div class="menu-body"><div class="menu-top"><h3>Crispy Chilli Paneer</h3></div></div>
     </article>
     <article class="menu-card" data-cat="curry">
-      <img src="images/gal-butter.jpg" alt="Yellow Chilli Butter Masala" class="menu-img">
+      <img src="images/menu-butter.jpg" alt="Yellow Chilli Butter Masala" class="menu-img">
       <div class="menu-body"><div class="menu-top"><h3>Yellow Chilli Butter Masala</h3></div></div>
     </article>
     <article class="menu-card" data-cat="tandoor">
@@ -288,11 +296,11 @@ nav > span:hover::after,nav > span.on::after{transform:scaleX(1)}
       <div class="menu-body"><div class="menu-top"><h3>Smoky Paneer Tikka</h3></div></div>
     </article>
     <article class="menu-card" data-cat="biryani">
-      <img src="images/gal-skewers.jpg" alt="Tandoori Rice Platter" class="menu-img">
+      <img src="images/menu-rice.jpg" alt="Tandoori Rice Platter" class="menu-img">
       <div class="menu-body"><div class="menu-top"><h3>Tandoori Rice Platter</h3></div></div>
     </article>
     <article class="menu-card" data-cat="wok">
-      <img src="images/gal-dosa.jpg" alt="Crispy Masala Dosa" class="menu-img">
+      <img src="images/menu-dosa.jpg" alt="Crispy Masala Dosa" class="menu-img">
       <div class="menu-body"><div class="menu-top"><h3>Crispy Masala Dosa</h3></div></div>
     </article>
   </div>
@@ -318,12 +326,12 @@ nav > span:hover::after,nav > span.on::after{transform:scaleX(1)}
     </div>
   </div>
   <div class="gal-track" id="galTrack">
-    <div class="gal-card"><img src="images/gal-tikka.jpg" alt="Paneer Tikka"><span class="gal-label">Paneer Tikka</span></div>
-    <div class="gal-card"><img src="images/gal-butter.jpg" alt="Butter Masala"><span class="gal-label">Butter Masala</span></div>
-    <div class="gal-card"><img src="images/gal-feast.jpg" alt="Chef's Feast"><span class="gal-label">Chef's Feast</span></div>
+    <div class="gal-card"><img src="images/blog-2.jpg" alt="Paneer Tikka"><span class="gal-label">Paneer Tikka</span></div>
+    <div class="gal-card"><img src="images/blog-3.jpg" alt="Butter Masala"><span class="gal-label">Butter Masala</span></div>
+    <div class="gal-card"><img src="images/menu-thali.jpg" alt="Chef's Feast"><span class="gal-label">Chef's Feast</span></div>
     <div class="gal-card"><img src="images/gal-dosa.jpg" alt="Masala Dosa"><span class="gal-label">Masala Dosa</span></div>
     <div class="gal-card"><img src="images/gal-skewers.jpg" alt="Tandoori Skewers"><span class="gal-label">Tandoori Skewers</span></div>
-    <div class="gal-card"><img src="images/gal-grill.jpg" alt="Charcoal Grill"><span class="gal-label">Charcoal Grill</span></div>
+    <div class="gal-card"><img src="images/blog-1.jpg" alt="Spice Craft"><span class="gal-label">Spice Craft</span></div>
   </div>
 </div>
 </section>
@@ -336,7 +344,7 @@ nav > span:hover::after,nav > span.on::after{transform:scaleX(1)}
   </div>
   <div class="blog-grid">
     <article class="blog-card">
-      <div class="blog-thumb"><img src="images/gal-feast.jpg" alt="The Secret Behind Our Yellow Chilli Spice Blend"></div>
+      <div class="blog-thumb"><img src="images/blog-1.jpg" alt="The Secret Behind Our Yellow Chilli Spice Blend"></div>
       <div class="blog-body">
         <h3>The Secret Behind Our Sun-Dried Yellow Chilli Blend</h3>
         <p>Why yellow chillies bring fruity warmth and golden color without overwhelming the delicate balance of whole roasted spices.</p>
@@ -344,7 +352,7 @@ nav > span:hover::after,nav > span.on::after{transform:scaleX(1)}
       </div>
     </article>
     <article class="blog-card">
-      <div class="blog-thumb"><img src="images/gal-tikka.jpg" alt="Mastering the Clay Tandoor"></div>
+      <div class="blog-thumb"><img src="images/blog-2.jpg" alt="Mastering the Clay Tandoor"></div>
       <div class="blog-body">
         <h3>Mastering the Clay Tandoor for Smoky Paneer &amp; Skewers</h3>
         <p>How high-heat charcoal and a yogurt-chilli marinade lock in juiciness while creating that signature charred crust.</p>
@@ -352,7 +360,7 @@ nav > span:hover::after,nav > span.on::after{transform:scaleX(1)}
       </div>
     </article>
     <article class="blog-card">
-      <div class="blog-thumb"><img src="images/gal-butter.jpg" alt="Slow-Simmered Makhani Reduction"></div>
+      <div class="blog-thumb"><img src="images/blog-3.jpg" alt="Slow-Simmered Makhani Reduction"></div>
       <div class="blog-body">
         <h3>Why Great Makhani Gravy Takes Four Hours of Patience</h3>
         <p>Inside our morning prep: vine-ripened tomatoes, toasted fenugreek, and slow-simmered cream for a velvety finish.</p>
@@ -441,7 +449,7 @@ var T=[
   round:false,
   price:'$24',
   d:'Royal Indian thali with rich curries, raita, soft rotis, gulab jamun & crispy garnish.',
-  fl:['redchilli','garlic','staranise','cilantro','redchilli','garlic']
+  fl:['redchilli','garlic','cilantro','onion','staranise','yellowchilli']
  },
  {
   n:'BIRYANI',
@@ -450,7 +458,7 @@ var T=[
   round:false,
   price:'$22',
   d:'Saffron basmati rice, roasted cashews, crispy shallots, whole spices & fresh mint.',
-  fl:['yellowchilli','staranise','cilantro','onion','garlic','staranise']
+  fl:['staranise','yellowchilli','cilantro','onion','garlic','staranise']
  },
  {
   n:'CHILLIWOK',
@@ -485,7 +493,7 @@ function plateHTML(t){
  return '<img src="'+t.img+'" alt="'+t.n+'"'+(t.round?' class="round"':'')+'>';
 }
 
-var P=[[10,26,9.5],[78,16,8.5],[83,62,8.5],[8,68,8],[26,17,7],[68,74,8]];
+var P=[[46,20,7.5],[82,18,8],[86,62,8],[48,68,7.5],[64,14,6.5],[70,75,7.5]];
 function floats(t){
  var h='',r=rnd(5+i);
  P.forEach(function(p,k){
@@ -502,19 +510,20 @@ function show(first){
  var t=T[i];
  $('b').style.setProperty('--bg',t.bg);
  $('t').innerHTML=letters(t.n);
+ $('heroDesc').textContent=t.d;
  $('pl').innerHTML=plateHTML(t);
  $('floats').innerHTML=floats(t);
  if(first)return;
- $('t').classList.add('enter');$('pl').classList.add('enter');
+ $('t').classList.add('enter');$('pl').classList.add('enter');$('heroDesc').classList.add('enter');$('heroCta').classList.add('enter');
  void $('t').offsetWidth;
- requestAnimationFrame(function(){$('t').classList.remove('enter');$('pl').classList.remove('enter');$('floats').classList.remove('out')});
+ requestAnimationFrame(function(){$('t').classList.remove('enter');$('pl').classList.remove('enter');$('floats').classList.remove('out');$('heroDesc').classList.remove('enter');$('heroCta').classList.remove('enter')});
 }
 
 function go(n){
  if(n===i||busy)return;busy=true;
- $('t').classList.add('exit');$('pl').classList.add('exit');$('floats').classList.add('out');
+ $('t').classList.add('exit');$('pl').classList.add('exit');$('floats').classList.add('out');$('heroDesc').classList.add('exit');$('heroCta').classList.add('exit');
  setTimeout(function(){
-  $('t').classList.remove('exit');$('pl').classList.remove('exit');
+  $('t').classList.remove('exit');$('pl').classList.remove('exit');$('heroDesc').classList.remove('exit');$('heroCta').classList.remove('exit');
   i=n;show(false);
   setTimeout(function(){busy=false;onScroll()},900);
  },650);
