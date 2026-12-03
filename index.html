@@ -15,8 +15,11 @@ body{background:var(--page);color:var(--ink);font-family:'Fredoka',system-ui,san
 .next p{margin:0;opacity:.7}
 .prog{position:absolute;left:0;top:0;height:4px;background:#eab308;z-index:7;width:0}
 .banner{position:sticky;top:0;width:100%;max-width:1600px;margin:0 auto;height:100vh;height:100svh;min-height:420px;border-radius:0;overflow:hidden;background:#ffffff;color:#18181b}
-nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:flex-end;padding:calc(24px + env(safe-area-inset-top,0px)) 28px 18px;z-index:6;font-size:14px;gap:6px}
-.logo-wrap{margin-right:auto;position:relative;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:clamp(22px,2.8vw,34px);letter-spacing:-.02em;line-height:1;user-select:none}
+nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:flex-end;padding:calc(18px + env(safe-area-inset-top,0px)) 28px 18px;z-index:6;font-size:14px;gap:6px}
+nav .logo{margin-right:auto;height:clamp(34px,4.5vw,48px);width:auto;display:block}
+#loader{position:fixed;inset:0;z-index:9999;background:#ffffff;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s ease}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.logo-wrap{position:relative;display:inline-flex;align-items:center;gap:.2em;font-weight:700;font-size:clamp(32px,6vw,72px);letter-spacing:-.02em;line-height:1;user-select:none}
 .logo-wrap .w{display:inline-flex;align-items:center}
 .logo-wrap i{font-style:normal}
 .logo-wrap .red{color:#cc1118}
@@ -69,33 +72,36 @@ nav > span.on{color:#18181b;opacity:1;font-weight:700}
 @media (max-width:640px){
   nav{justify-content:center}
   nav > span{display:none}
-  .logo-wrap{margin-right:0}
+  nav .logo{margin-right:0}
 }
 </style>
 </head>
 <body>
+<div id="loader">
+  <div class="logo-wrap" aria-label="the yellow chilli">
+    <span class="w red">
+      <i class="ch" style="--d:0">t</i><i class="ch" style="--d:1">h</i><i class="ch" style="--d:2">e</i>
+    </span>
+    <span class="w gold">
+      <i class="ch" style="--d:3">y</i><i class="ch" style="--d:4">e</i><i class="ch" style="--d:5">l</i><i class="ch" style="--d:6">l</i><span class="logo-o" style="--d:7">
+        <svg viewBox="0 0 100 100">
+          <path d="M74 16 C86 38 74 74 34 86 C20 90 12 82 22 72 C46 58 60 38 62 18 Z" fill="#e11d1d"/>
+          <path d="M68 24 C70 44 58 66 30 78" stroke="#ff8a7a" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M62 18 C66 6 76 2 80 8 C74 14 71 18 70 22 Z" fill="#3f8f22"/>
+        </svg>
+        <span class="bubbles"><i class="bbl b1"></i><i class="bbl b2"></i><i class="bbl b3"></i><i class="bbl b4"></i><i class="bbl b5"></i><i class="bbl b6"></i><i class="bbl b7"></i><i class="bbl b8"></i></span>
+      </span><i class="ch" style="--d:8">w</i>
+    </span>
+    <span class="w red">
+      <i class="ch" style="--d:9">c</i><i class="ch" style="--d:10">h</i><i class="ch" style="--d:11">i</i><i class="ch" style="--d:12">l</i><i class="ch" style="--d:13">l</i><i class="ch" style="--d:14">i</i>
+    </span>
+  </div>
+</div>
 <div class="scroller" id="sc">
 <div class="banner" id="b">
   <div class="prog" id="pg"></div>
   <nav>
-    <div class="logo-wrap" aria-label="the yellow chilli">
-      <span class="w red">
-        <i class="ch" style="--d:0">t</i><i class="ch" style="--d:1">h</i><i class="ch" style="--d:2">e</i>
-      </span>
-      <span class="w gold">
-        <i class="ch" style="--d:3">y</i><i class="ch" style="--d:4">e</i><i class="ch" style="--d:5">l</i><i class="ch" style="--d:6">l</i><span class="logo-o" style="--d:7">
-          <svg viewBox="0 0 100 100">
-            <path d="M74 16 C86 38 74 74 34 86 C20 90 12 82 22 72 C46 58 60 38 62 18 Z" fill="#e11d1d"/>
-            <path d="M68 24 C70 44 58 66 30 78" stroke="#ff8a7a" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <path d="M62 18 C66 6 76 2 80 8 C74 14 71 18 70 22 Z" fill="#3f8f22"/>
-          </svg>
-          <span class="bubbles"><i class="bbl b1"></i><i class="bbl b2"></i><i class="bbl b3"></i><i class="bbl b4"></i><i class="bbl b5"></i><i class="bbl b6"></i><i class="bbl b7"></i><i class="bbl b8"></i></span>
-        </span><i class="ch" style="--d:8">w</i>
-      </span>
-      <span class="w red">
-        <i class="ch" style="--d:9">c</i><i class="ch" style="--d:10">h</i><i class="ch" style="--d:11">i</i><i class="ch" style="--d:12">l</i><i class="ch" style="--d:13">l</i><i class="ch" style="--d:14">i</i>
-      </span>
-    </div>
+    <img src="Logo.png" alt="The Yellow Chilli" class="logo">
     <span class="on">Home</span><span>About</span><span>Menu</span><span>Specials</span><span>Catering</span><span>Gallery</span><span>Reserve</span><span>Contact</span>
   </nav>
   <div class="title" id="t"></div>
@@ -211,6 +217,7 @@ function jump(n){scrollTo({top:$('sc').offsetTop+(n+.5)/T.length*span(),behavior
 $('dots').onclick=function(e){if(e.target.dataset.i!==undefined)jump(+e.target.dataset.i)};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 show(true);onScroll();
+setTimeout(function(){var ld=$('loader');if(ld)ld.classList.add('hide')},2400);
 </script>
 </body>
 </html>

@@ -140,3 +140,7 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 show(true);
 onScroll();
+setTimeout(function () {
+  var ld = $('loader');
+  if (ld) ld.classList.add('hide');
+}, 2400);
