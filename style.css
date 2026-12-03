@@ -12,7 +12,7 @@ html, body {
 body {
   background: var(--page);
   color: var(--ink);
-  font-family: 'Fredoka', system-ui, sans-serif;
+  font-family: 'Poppins', 'Futura', 'Century Gothic', system-ui, sans-serif;
 }
 
 .scroller {
@@ -315,12 +315,7 @@ nav > span.on {
 .fl {
   position: absolute;
   aspect-ratio: 1;
-  animation: bob 4s ease-in-out infinite;
   filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .18));
-}
-
-@keyframes bob {
-  50% { transform: translateY(-14px) rotate(12deg); }
 }
 
 .dots {

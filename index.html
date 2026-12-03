@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yellow Chilli — Signature Plates</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ffffff;box-sizing:border-box;--page:#ffffff;--ink:#18181b}
 html,body{margin:0}
-body{background:var(--page);color:var(--ink);font-family:'Fredoka',system-ui,sans-serif}
+body{background:var(--page);color:var(--ink);font-family:'Poppins','Futura','Century Gothic',system-ui,sans-serif}
 .scroller{height:400vh;position:relative}
 .next{min-height:70vh;max-width:1600px;margin:0 auto;display:grid;place-content:center;text-align:center;padding:40px 24px}
 .next h2{font-size:clamp(32px,6vw,64px);margin:0 0 12px}
@@ -16,7 +16,7 @@ body{background:var(--page);color:var(--ink);font-family:'Fredoka',system-ui,san
 .prog{position:absolute;left:0;top:0;height:4px;background:#eab308;z-index:7;width:0}
 .banner{position:sticky;top:0;width:100%;max-width:1600px;margin:0 auto;height:100vh;height:100svh;min-height:420px;border-radius:0;overflow:hidden;background:#ffffff;color:#18181b}
 nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:flex-end;padding:calc(18px + env(safe-area-inset-top,0px)) 28px 18px;z-index:6;font-size:14px;gap:6px}
-nav .logo{margin-right:auto;height:clamp(34px,4.5vw,48px);width:auto;display:block}
+nav .logo{margin-right:auto;height:clamp(34px,4.5vw,60px);width:auto;display:block}
 #loader{position:fixed;inset:0;z-index:9999;background:#ffffff;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s ease}
 #loader.hide{opacity:0;visibility:hidden;pointer-events:none}
 .logo-wrap{position:relative;display:inline-flex;align-items:center;gap:.2em;font-weight:700;font-size:clamp(32px,6vw,72px);letter-spacing:-.02em;line-height:1;user-select:none}
@@ -64,8 +64,7 @@ nav > span.on{color:#18181b;opacity:1;font-weight:700}
 .plate img.round{border-radius:50%;object-fit:cover;border:6px solid rgba(255,255,255,.9)}
 #floats{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .5s}
 #floats.out{opacity:0}
-.fl{position:absolute;aspect-ratio:1;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
-@keyframes bob{50%{transform:translateY(-14px) rotate(12deg)}}
+.fl{position:absolute;aspect-ratio:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
 .dots{position:absolute;bottom:30px;left:28px;z-index:6;display:flex;gap:6px}
 .dots u{width:8px;height:8px;border-radius:50%;background:rgba(24,24,27,.22);transition:.4s;cursor:pointer}
 .dots u.on{background:#18181b;width:22px;border-radius:99px}
@@ -123,12 +122,12 @@ var T=[
   fl:['yellowchilli','lemon','onion','cilantro','yellowchilli','lemon']
  },
  {
-  n:'MAKHANI',
+  n:'THALI',
   bg:'#c8231c',
-  img:'images/plate-makhani.png',
+  img:'images/plate-thali.png',
   round:false,
-  price:'$21',
-  d:'Velvety spiced tomato butter curry, seared chicken, cream swirl & warm spices.',
+  price:'$24',
+  d:'Royal Indian thali with rich curries, raita, soft rotis, gulab jamun & crispy garnish.',
   fl:['redchilli','garlic','staranise','cilantro','redchilli','garlic']
  },
  {

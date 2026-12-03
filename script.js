@@ -8,11 +8,11 @@ var T = [
     fl: ['yellowchilli', 'lemon', 'onion', 'cilantro', 'yellowchilli', 'lemon']
   },
   {
-    n: 'MAKHANI',
-    img: 'images/plate-makhani.png',
+    n: 'THALI',
+    img: 'images/plate-thali.png',
     round: false,
-    price: '$21',
-    d: 'Velvety spiced tomato butter curry, seared chicken, cream swirl & warm spices.',
+    price: '$24',
+    d: 'Royal Indian thali with rich curries, raita, soft rotis, gulab jamun & crispy garnish.',
     fl: ['redchilli', 'garlic', 'staranise', 'cilantro', 'redchilli', 'garlic']
   },
   {
