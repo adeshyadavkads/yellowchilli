@@ -150,19 +150,6 @@ document.querySelectorAll('[data-scroll]').forEach(function (el) {
   };
 });
 
-var mtabs = $('mtabs');
-if (mtabs) {
-  mtabs.onclick = function (e) {
-    var btn = e.target.closest('.menu-tab');
-    if (!btn) return;
-    var cat = btn.dataset.cat;
-    document.querySelectorAll('.menu-tab').forEach(function (b) { b.classList.toggle('on', b === btn); });
-    document.querySelectorAll('#mgrid .menu-card').forEach(function (c) {
-      c.classList.toggle('hide', cat !== 'all' && c.dataset.cat !== cat);
-    });
-  };
-}
-
 var cform = $('cform');
 if (cform) {
   cform.onsubmit = function (e) {

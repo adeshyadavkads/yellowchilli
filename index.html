@@ -10,7 +10,7 @@
 html,body{margin:0}
 body{background:var(--page);color:var(--ink);font-family:'Poppins','Futura','Century Gothic',system-ui,sans-serif}
 .scroller{height:400vh;position:relative}
-.about{max-width:1600px;margin:0 auto;padding:96px 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.about{max-width:1600px;margin:0 auto;padding:96px 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center;background:#faf7f0;box-shadow:0 0 0 100vmax #faf7f0;clip-path:inset(0 -100vmax)}
 .about-vis{position:relative;display:grid;place-items:center;padding:32px}
 .about-plate{width:min(100%,420px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 22px 34px rgba(0,0,0,.18))}
 .about-ing{position:absolute;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.16))}
@@ -29,31 +29,24 @@ body{background:var(--page);color:var(--ink);font-family:'Poppins','Futura','Cen
   .about-copy p{margin-left:auto;margin-right:auto}
   .about-stats{text-align:center}
 }
-.menu{max-width:1600px;margin:0 auto;padding:84px 40px 104px;border-top:1px solid rgba(24,24,27,.08)}
-.menu-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.menu{max-width:1600px;margin:0 auto;padding:84px 40px 104px}
+.menu-head{margin-bottom:36px}
 .menu-head h2{font-size:clamp(30px,4vw,50px);line-height:1.12;margin:0;letter-spacing:-.02em}
-.menu-tabs{display:flex;flex-wrap:wrap;gap:8px}
-.menu-tab{border:1px solid rgba(24,24,27,.14);background:#fff;color:#52525b;font:600 13px 'Poppins',system-ui,sans-serif;padding:8px 18px;border-radius:99px;cursor:pointer;transition:.2s}
-.menu-tab:hover{border-color:#18181b;color:#18181b}
-.menu-tab.on{background:#18181b;color:#fff;border-color:#18181b}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
-.menu-card{display:flex;align-items:center;gap:18px;padding:18px;border-radius:18px;border:1px solid rgba(24,24,27,.09);background:#fff;transition:transform .25s ease,box-shadow .25s ease}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.menu-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 20px;border-radius:18px;border:1px solid rgba(24,24,27,.09);background:#fff;transition:transform .25s ease,box-shadow .25s ease}
 .menu-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.07)}
 .menu-card.hide{display:none}
-.menu-img{width:92px;height:92px;flex-shrink:0;border-radius:50%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.15))}
-.menu-icon{width:92px;height:92px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef3c7,#fde68a);display:grid;place-items:center;font-weight:700;font-size:13px;color:#cc1118;letter-spacing:.04em}
-.menu-body{flex:1;min-width:0}
-.menu-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
-.menu-top h3{font-size:16px;font-weight:700;margin:0;color:#18181b}
-.menu-top b{font-size:16px;font-weight:700;color:#cc1118;flex-shrink:0}
-.menu-body p{font-size:13px;line-height:1.5;color:#71717a;margin:0 0 8px}
-.menu-tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;background:#fef9c3;color:#854d0e}
+.menu-img{width:170px;height:170px;border-radius:50%;object-fit:cover;margin-bottom:18px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.16))}
+.menu-body{width:100%}
+.menu-top{display:flex;flex-direction:column;align-items:center;gap:4px}
+.menu-top h3{font-size:17px;font-weight:700;margin:0;color:#18181b}
+.menu-top b{font-size:16px;font-weight:700;color:#cc1118}
 @media (max-width:640px){
   .menu{padding:64px 20px}
   .menu-grid{grid-template-columns:1fr}
 }
-.specials{position:relative;width:100%;height:50vh;min-height:400px;box-sizing:border-box;overflow:hidden;display:grid;place-items:center;padding:56px 24px;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(24,24,27,.22),rgba(24,24,27,.38)),url('images/special-bg.jpg') center/cover no-repeat fixed}
-.specials-inner{position:relative;z-index:2;max-width:760px}
+.specials{position:relative;width:100%;height:50vh;min-height:400px;box-sizing:border-box;overflow:hidden;display:grid;place-items:center;padding:56px 24px;color:#fff;text-align:center;background:radial-gradient(circle at center,rgba(0,0,0,.58),rgba(0,0,0,.25)),url('images/special-bg.jpg') center/cover no-repeat fixed}
+.specials-inner{position:relative;z-index:2;max-width:760px;text-shadow:0 2px 16px rgba(0,0,0,.65)}
 .specials-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ffd43b;margin-bottom:14px}
 .specials-inner h2{font-size:clamp(32px,5vw,60px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}
 .specials-inner p{font-size:16px;line-height:1.75;color:rgba(255,255,255,.88);margin:0 auto 28px;max-width:620px}
@@ -77,7 +70,7 @@ body{background:var(--page);color:var(--ink);font-family:'Poppins','Futura','Cen
   .gal-card:nth-child(odd){height:320px}
   .gal-card:nth-child(even){height:240px}
 }
-.blog{max-width:1600px;margin:0 auto;padding:88px 40px 104px}
+.blog{max-width:1600px;margin:0 auto;padding:88px 40px 104px;background:#fdf8f3;box-shadow:0 0 0 100vmax #fdf8f3;clip-path:inset(0 -100vmax)}
 .blog-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:40px}
 .blog-head h2{font-size:clamp(30px,4vw,50px);line-height:1.12;margin:0;letter-spacing:-.02em}
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
@@ -95,7 +88,7 @@ body{background:var(--page);color:var(--ink);font-family:'Poppins','Futura','Cen
 @media (max-width:640px){
   .blog{padding:64px 20px}
 }
-.contact{max-width:1600px;margin:0 auto;padding:88px 40px 96px;border-top:1px solid rgba(24,24,27,.08);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:start}
+.contact{max-width:1600px;margin:0 auto;padding:88px 40px 96px;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:start}
 .contact-info h2{font-size:clamp(30px,4vw,50px);line-height:1.12;margin:0 0 16px;letter-spacing:-.02em}
 .contact-info > p{font-size:15px;line-height:1.75;color:#52525b;margin:0 0 28px;max-width:480px}
 .contact-list{display:grid;gap:16px}
@@ -256,78 +249,39 @@ nav > span.on{color:#18181b;opacity:1;font-weight:700}
       <div class="about-eyebrow">Our Menu</div>
       <h2>Crafted Fresh from the Kitchen</h2>
     </div>
-    <div class="menu-tabs" id="mtabs">
-      <button class="menu-tab on" data-cat="all">All</button>
-      <button class="menu-tab" data-cat="tandoor">Tandoor &amp; Grills</button>
-      <button class="menu-tab" data-cat="curry">Curries</button>
-      <button class="menu-tab" data-cat="biryani">Biryani &amp; Rice</button>
-      <button class="menu-tab" data-cat="wok">Wok &amp; Specials</button>
-    </div>
   </div>
   <div class="menu-grid" id="mgrid">
     <article class="menu-card" data-cat="tandoor">
       <img src="images/plate-tandoori.png" alt="Tandoori Chicken Tikka" class="menu-img">
-      <div class="menu-body">
-        <div class="menu-top"><h3>Tandoori Chicken Tikka</h3><b>$18</b></div>
-        <p>Charred clay-oven chicken skewers, mint chutney, pickled red onion &amp; lemon.</p>
-        <span class="menu-tag">Signature</span>
-      </div>
+      <div class="menu-body"><div class="menu-top"><h3>Tandoori Chicken Tikka</h3><b>$18</b></div></div>
     </article>
     <article class="menu-card" data-cat="curry">
       <img src="images/plate-thali.png" alt="Royal Indian Thali" class="menu-img">
-      <div class="menu-body">
-        <div class="menu-top"><h3>Royal Indian Thali</h3><b>$24</b></div>
-        <p>Trio of rich house curries, spiced raita, soft rotis, gulab jamun &amp; crispy garnish.</p>
-        <span class="menu-tag">Chef's Special</span>
-      </div>
+      <div class="menu-body"><div class="menu-top"><h3>Royal Indian Thali</h3><b>$24</b></div></div>
     </article>
     <article class="menu-card" data-cat="biryani">
       <img src="images/plate-biryani.png" alt="Saffron Dum Biryani" class="menu-img">
-      <div class="menu-body">
-        <div class="menu-top"><h3>Saffron Dum Biryani</h3><b>$22</b></div>
-        <p>Aged basmati rice slow-cooked with saffron, roasted cashews, crispy shallots &amp; mint.</p>
-        <span class="menu-tag">Popular</span>
-      </div>
+      <div class="menu-body"><div class="menu-top"><h3>Saffron Dum Biryani</h3><b>$22</b></div></div>
     </article>
     <article class="menu-card" data-cat="wok">
-      <img src="images/plate-chilliwok.png" alt="Crispy Chilli Paneer Wok" class="menu-img">
-      <div class="menu-body">
-        <div class="menu-top"><h3>Crispy Chilli Paneer</h3><b>$19</b></div>
-        <p>Wok-tossed cottage cheese in glossy yellow chilli glaze with bell peppers &amp; sesame.</p>
-        <span class="menu-tag">Vegetarian • Spicy</span>
-      </div>
+      <img src="images/plate-chilliwok.png" alt="Crispy Chilli Paneer" class="menu-img">
+      <div class="menu-body"><div class="menu-top"><h3>Crispy Chilli Paneer</h3><b>$19</b></div></div>
     </article>
     <article class="menu-card" data-cat="curry">
-      <div class="menu-icon">YC</div>
-      <div class="menu-body">
-        <div class="menu-top"><h3>Yellow Chilli Butter Masala</h3><b>$20</b></div>
-        <p>Velvety tomato-cashew gravy finished with golden butter, fenugreek &amp; fresh cream.</p>
-        <span class="menu-tag">House Favorite</span>
-      </div>
+      <img src="images/gal-butter.jpg" alt="Yellow Chilli Butter Masala" class="menu-img">
+      <div class="menu-body"><div class="menu-top"><h3>Yellow Chilli Butter Masala</h3><b>$20</b></div></div>
     </article>
     <article class="menu-card" data-cat="tandoor">
-      <div class="menu-icon">YC</div>
-      <div class="menu-body">
-        <div class="menu-top"><h3>Smoky Paneer Tikka</h3><b>$17</b></div>
-        <p>Marinated cottage cheese &amp; bell peppers blistered over charcoal with yellow chilli spice.</p>
-        <span class="menu-tag">Vegetarian</span>
-      </div>
+      <img src="images/gal-tikka.jpg" alt="Smoky Paneer Tikka" class="menu-img">
+      <div class="menu-body"><div class="menu-top"><h3>Smoky Paneer Tikka</h3><b>$17</b></div></div>
     </article>
     <article class="menu-card" data-cat="biryani">
-      <div class="menu-icon">YC</div>
-      <div class="menu-body">
-        <div class="menu-top"><h3>Hyderabadi Subz Biryani</h3><b>$19</b></div>
-        <p>Fragrant saffron rice layered with seasonal vegetables, star anise &amp; cardamom.</p>
-        <span class="menu-tag">Vegetarian</span>
-      </div>
+      <img src="images/gal-skewers.jpg" alt="Tandoori Rice Platter" class="menu-img">
+      <div class="menu-body"><div class="menu-top"><h3>Tandoori Rice Platter</h3><b>$19</b></div></div>
     </article>
     <article class="menu-card" data-cat="wok">
-      <div class="menu-icon">YC</div>
-      <div class="menu-body">
-        <div class="menu-top"><h3>Garlic Chilli Hakka Noodles</h3><b>$16</b></div>
-        <p>High-flame wok noodles tossed with roasted garlic, scallions &amp; crushed yellow chillies.</p>
-        <span class="menu-tag">Spicy</span>
-      </div>
+      <img src="images/gal-dosa.jpg" alt="Crispy Masala Dosa" class="menu-img">
+      <div class="menu-body"><div class="menu-top"><h3>Crispy Masala Dosa</h3><b>$16</b></div></div>
     </article>
   </div>
 </section>
@@ -581,14 +535,6 @@ $('dots').onclick=function(e){if(e.target.dataset.i!==undefined)jump(+e.target.d
 document.querySelectorAll('[data-scroll]').forEach(function(el){
  el.onclick=function(){var t=document.querySelector(el.dataset.scroll);if(t)t.scrollIntoView({behavior:'smooth'})};
 });
-$('mtabs').onclick=function(e){
- var btn=e.target.closest('.menu-tab');if(!btn)return;
- var cat=btn.dataset.cat;
- document.querySelectorAll('.menu-tab').forEach(function(b){b.classList.toggle('on',b===btn)});
- document.querySelectorAll('#mgrid .menu-card').forEach(function(c){
-  c.classList.toggle('hide',cat!=='all'&&c.dataset.cat!==cat);
- });
-};
 $('cform').onsubmit=function(e){
  e.preventDefault();
  $('cmsg').classList.add('show');
