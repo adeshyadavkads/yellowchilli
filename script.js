@@ -1,0 +1,142 @@
+var T = [
+  {
+    n: 'TANDOORI',
+    img: 'images/plate-tandoori.png',
+    round: false,
+    price: '$18',
+    d: 'Charred tandoori skewers, mint chutney, pickled red onion & zesty yellow chilli.',
+    fl: ['yellowchilli', 'lemon', 'onion', 'cilantro', 'yellowchilli', 'lemon']
+  },
+  {
+    n: 'MAKHANI',
+    img: 'images/plate-makhani.png',
+    round: false,
+    price: '$21',
+    d: 'Velvety spiced tomato butter curry, seared chicken, cream swirl & warm spices.',
+    fl: ['redchilli', 'garlic', 'staranise', 'cilantro', 'redchilli', 'garlic']
+  },
+  {
+    n: 'BIRYANI',
+    img: 'images/plate-biryani.png',
+    round: false,
+    price: '$22',
+    d: 'Saffron basmati rice, roasted cashews, crispy shallots, whole spices & fresh mint.',
+    fl: ['yellowchilli', 'staranise', 'cilantro', 'onion', 'garlic', 'staranise']
+  },
+  {
+    n: 'CHILLIWOK',
+    img: 'images/plate-chilliwok.png',
+    round: false,
+    price: '$19',
+    d: 'Crispy wok-tossed chilli glaze, bell peppers, toasted sesame, scallions & yellow chilli.',
+    fl: ['yellowchilli', 'redchilli', 'garlic', 'onion', 'cilantro', 'yellowchilli']
+  }
+];
+
+var ING = {
+  yellowchilli: 'images/ing-yellowchilli.png',
+  redchilli: 'images/ing-redchilli.png',
+  lemon: 'images/ing-lemon.png',
+  onion: 'images/ing-onion.png',
+  cilantro: 'images/ing-cilantro.png',
+  garlic: 'images/ing-garlic.png',
+  staranise: 'images/ing-staranise.png'
+};
+
+// Preload all plate and ingredient images for smooth transitions
+T.forEach(function (t) { var im = new Image(); im.src = t.img; });
+Object.keys(ING).forEach(function (k) { var im = new Image(); im.src = ING[k]; });
+
+var i = 0, busy = false;
+var $ = function (id) { return document.getElementById(id); };
+
+function rnd(s) {
+  return function () {
+    s = (s * 9301 + 49297) % 233280;
+    return s / 233280;
+  };
+}
+
+function plateHTML(t) {
+  return '<img src="' + t.img + '" alt="' + t.n + '"' + (t.round ? ' class="round"' : '') + '>';
+}
+
+var P = [[10, 26, 9.5], [78, 16, 8.5], [83, 62, 8.5], [8, 68, 8], [26, 17, 7], [68, 74, 8]];
+
+function floats(t) {
+  var h = '', r = rnd(5 + i);
+  P.forEach(function (p, k) {
+    var kind = t.fl[k % t.fl.length];
+    var rot = Math.round((r() - 0.5) * 45);
+    h += '<div class="fl" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%;animation-delay:-' + (r() * 4).toFixed(1) + 's"><img src="' + ING[kind] + '" alt="' + kind + '" style="transform:rotate(' + rot + 'deg)"></div>';
+  });
+  return h;
+}
+
+function letters(n) {
+  return n.split('').map(function (ch, k) {
+    return '<i style="transition-delay:' + (k * 35) + 'ms">' + ch + '</i>';
+  }).join('');
+}
+
+function show(first) {
+  var t = T[i];
+  $('t').innerHTML = letters(t.n);
+  $('pl').innerHTML = plateHTML(t);
+  $('floats').innerHTML = floats(t);
+  $('dots').innerHTML = T.map(function (_, k) {
+    return '<u data-i="' + k + '" class="' + (k == i ? 'on' : '') + '"></u>';
+  }).join('');
+  if (first) return;
+  $('t').classList.add('enter');
+  $('pl').classList.add('enter');
+  void $('t').offsetWidth;
+  requestAnimationFrame(function () {
+    $('t').classList.remove('enter');
+    $('pl').classList.remove('enter');
+    $('floats').classList.remove('out');
+  });
+}
+
+function go(n) {
+  if (n === i || busy) return;
+  busy = true;
+  $('t').classList.add('exit');
+  $('pl').classList.add('exit');
+  $('floats').classList.add('out');
+  setTimeout(function () {
+    $('t').classList.remove('exit');
+    $('pl').classList.remove('exit');
+    i = n;
+    show(false);
+    setTimeout(function () {
+      busy = false;
+      onScroll();
+    }, 900);
+  }, 650);
+}
+
+function span() {
+  return Math.max(1, $('sc').offsetHeight - innerHeight);
+}
+
+function prog() {
+  var sc = $('sc');
+  return Math.min(1, Math.max(0, -sc.getBoundingClientRect().top / span()));
+}
+
+function onScroll() {
+  var p = prog();
+  $('pg').style.width = (p * 100) + '%';
+  go(Math.min(T.length - 1, Math.floor(p * T.length)));
+}
+
+function jump(n) {
+  scrollTo({ top: $('sc').offsetTop + (n + .5) / T.length * span(), behavior: 'smooth' });
+}
+
+$('dots').onclick = function (e) { if (e.target.dataset.i !== undefined) jump(+e.target.dataset.i); };
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+show(true);
+onScroll();
