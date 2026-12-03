@@ -10,12 +10,134 @@
 html,body{margin:0}
 body{background:var(--page);color:var(--ink);font-family:'Poppins','Futura','Century Gothic',system-ui,sans-serif}
 .scroller{height:400vh;position:relative}
-.next{min-height:70vh;max-width:1600px;margin:0 auto;display:grid;place-content:center;text-align:center;padding:40px 24px}
-.next h2{font-size:clamp(32px,6vw,64px);margin:0 0 12px}
-.next p{margin:0;opacity:.7}
-.prog{position:absolute;left:0;top:0;height:4px;background:#eab308;z-index:7;width:0}
+.about{max-width:1600px;margin:0 auto;padding:96px 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.about-vis{position:relative;display:grid;place-items:center;padding:32px}
+.about-plate{width:min(100%,420px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 22px 34px rgba(0,0,0,.18))}
+.about-ing{position:absolute;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.16))}
+.about-ing.i1{width:76px;top:6%;left:10%;transform:rotate(-20deg)}
+.about-ing.i2{width:70px;bottom:10%;right:8%;transform:rotate(18deg)}
+.about-ing.i3{width:64px;top:12%;right:12%;transform:rotate(14deg)}
+.about-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#cc1118;margin-bottom:14px}
+.about-eyebrow::before{content:'';width:24px;height:2px;background:#eab308}
+.about-copy h2{font-size:clamp(30px,4vw,52px);line-height:1.12;margin:0 0 18px;letter-spacing:-.02em}
+.about-copy p{font-size:15px;line-height:1.75;color:#52525b;margin:0 0 16px;max-width:560px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;padding-top:26px;border-top:1px solid rgba(24,24,27,.1)}
+.about-stat b{display:block;font-size:clamp(24px,3vw,34px);color:#18181b;line-height:1.1}
+.about-stat span{font-size:13px;color:#71717a}
+@media (max-width:860px){
+  .about{grid-template-columns:1fr;padding:64px 24px;text-align:center}
+  .about-copy p{margin-left:auto;margin-right:auto}
+  .about-stats{text-align:center}
+}
+.menu{max-width:1600px;margin:0 auto;padding:84px 40px 104px;border-top:1px solid rgba(24,24,27,.08)}
+.menu-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.menu-head h2{font-size:clamp(30px,4vw,50px);line-height:1.12;margin:0;letter-spacing:-.02em}
+.menu-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.menu-tab{border:1px solid rgba(24,24,27,.14);background:#fff;color:#52525b;font:600 13px 'Poppins',system-ui,sans-serif;padding:8px 18px;border-radius:99px;cursor:pointer;transition:.2s}
+.menu-tab:hover{border-color:#18181b;color:#18181b}
+.menu-tab.on{background:#18181b;color:#fff;border-color:#18181b}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.menu-card{display:flex;align-items:center;gap:18px;padding:18px;border-radius:18px;border:1px solid rgba(24,24,27,.09);background:#fff;transition:transform .25s ease,box-shadow .25s ease}
+.menu-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.07)}
+.menu-card.hide{display:none}
+.menu-img{width:92px;height:92px;flex-shrink:0;border-radius:50%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.15))}
+.menu-icon{width:92px;height:92px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef3c7,#fde68a);display:grid;place-items:center;font-weight:700;font-size:13px;color:#cc1118;letter-spacing:.04em}
+.menu-body{flex:1;min-width:0}
+.menu-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.menu-top h3{font-size:16px;font-weight:700;margin:0;color:#18181b}
+.menu-top b{font-size:16px;font-weight:700;color:#cc1118;flex-shrink:0}
+.menu-body p{font-size:13px;line-height:1.5;color:#71717a;margin:0 0 8px}
+.menu-tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;background:#fef9c3;color:#854d0e}
+@media (max-width:640px){
+  .menu{padding:64px 20px}
+  .menu-grid{grid-template-columns:1fr}
+}
+.specials{position:relative;width:100%;height:50vh;min-height:400px;box-sizing:border-box;overflow:hidden;display:grid;place-items:center;padding:56px 24px;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(24,24,27,.22),rgba(24,24,27,.38)),url('images/special-bg.jpg') center/cover no-repeat fixed}
+.specials-inner{position:relative;z-index:2;max-width:760px}
+.specials-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ffd43b;margin-bottom:14px}
+.specials-inner h2{font-size:clamp(32px,5vw,60px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}
+.specials-inner p{font-size:16px;line-height:1.75;color:rgba(255,255,255,.88);margin:0 auto 28px;max-width:620px}
+.specials-notes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.specials-note{padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);font-size:13px;font-weight:600}
+.gal-scroller{height:260vh;position:relative;background:#f5f2eb}
+.gallery{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;box-sizing:border-box;background:#f5f2eb;padding:88px 0 40px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.gallery-head{max-width:1600px;width:100%;box-sizing:border-box;margin:0 auto 36px;padding:0 40px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.gallery-head h2{font-size:clamp(30px,4vw,50px);line-height:1.12;margin:0;letter-spacing:-.02em}
+.gal-track{display:flex;align-items:flex-start;gap:22px;padding:0 40px;will-change:transform}
+.gal-card{position:relative;flex:0 0 clamp(260px,23vw,360px);overflow:hidden;background:#e5e2da}
+.gal-card:nth-child(odd){height:410px}
+.gal-card:nth-child(even){height:305px}
+.gal-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.gal-card:hover img{transform:scale(1.05)}
+.gal-label{position:absolute;left:14px;bottom:14px;background:#fff;color:#18181b;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:10px 18px}
+@media (max-width:640px){
+  .gallery-head{padding:0 20px}
+  .gal-track{padding:0 20px;gap:14px}
+  .gal-card{flex:0 0 74vw}
+  .gal-card:nth-child(odd){height:320px}
+  .gal-card:nth-child(even){height:240px}
+}
+.blog{max-width:1600px;margin:0 auto;padding:88px 40px 104px}
+.blog-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:40px}
+.blog-head h2{font-size:clamp(30px,4vw,50px);line-height:1.12;margin:0;letter-spacing:-.02em}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.blog-card{border:1px solid rgba(24,24,27,.09);border-radius:18px;overflow:hidden;background:#fff;transition:transform .25s ease,box-shadow .25s ease}
+.blog-card:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(0,0,0,.07)}
+.blog-thumb{height:230px;overflow:hidden;background:#f4f4f5}
+.blog-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.blog-card:hover .blog-thumb img{transform:scale(1.05)}
+.blog-body{padding:24px}
+.blog-meta{font-size:12px;font-weight:600;color:#cc1118;letter-spacing:.04em;margin-bottom:8px}
+.blog-body h3{font-size:19px;line-height:1.35;margin:0 0 10px;color:#18181b}
+.blog-body p{font-size:14px;line-height:1.65;color:#71717a;margin:0 0 18px}
+.blog-more{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#18181b;cursor:pointer}
+.blog-more:hover{color:#cc1118}
+@media (max-width:640px){
+  .blog{padding:64px 20px}
+}
+.contact{max-width:1600px;margin:0 auto;padding:88px 40px 96px;border-top:1px solid rgba(24,24,27,.08);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:start}
+.contact-info h2{font-size:clamp(30px,4vw,50px);line-height:1.12;margin:0 0 16px;letter-spacing:-.02em}
+.contact-info > p{font-size:15px;line-height:1.75;color:#52525b;margin:0 0 28px;max-width:480px}
+.contact-list{display:grid;gap:16px}
+.contact-item{padding:16px 20px;border-radius:14px;background:#f9f8f6;border:1px solid rgba(24,24,27,.06)}
+.contact-item b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#cc1118;margin-bottom:4px}
+.contact-item span{font-size:15px;color:#18181b;font-weight:500}
+.contact-form{padding:34px;border-radius:20px;border:1px solid rgba(24,24,27,.1);background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.04);display:grid;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#18181b}
+.contact-form input,.contact-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid rgba(24,24,27,.16);font:500 14px 'Poppins',system-ui,sans-serif;color:#18181b;background:#fff;outline:none;transition:border-color .2s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#eab308}
+.contact-form textarea{min-height:110px;resize:vertical}
+.contact-btn{border:0;border-radius:99px;background:#18181b;color:#fff;font:600 14px 'Poppins',system-ui,sans-serif;padding:14px 28px;cursor:pointer;justify-self:start;transition:background .2s,color .2s}
+.contact-btn:hover{background:#eab308;color:#18181b}
+.contact-msg{font-size:13px;font-weight:600;color:#15803d;display:none}
+.contact-msg.show{display:block}
+.site-footer{background:#18181b;color:#fff;padding:72px 40px 28px}
+.footer-inner{max-width:1600px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer-logo{display:inline-block;background:#fff;padding:10px 16px;border-radius:12px;margin-bottom:16px}
+.footer-logo img{height:38px;width:auto;display:block}
+.footer-brand p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.68);margin:0;max-width:300px}
+.footer-col h4{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:#ffd43b;margin:0 0 18px}
+.footer-col ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px;color:rgba(255,255,255,.78)}
+.footer-col li[data-scroll]{cursor:pointer;transition:color .2s}
+.footer-col li[data-scroll]:hover{color:#ffd43b}
+.footer-bottom{padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:rgba(255,255,255,.55)}
+@media (max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .contact{grid-template-columns:1fr;padding:64px 24px}
+}
+@media (max-width:640px){
+  .form-row{grid-template-columns:1fr}
+  .contact-form{padding:24px}
+  .site-footer{padding:56px 20px 24px}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+}
+.prog{position:fixed;left:0;top:0;height:4px;background:#eab308;z-index:101;width:0}
 .banner{position:sticky;top:0;width:100%;max-width:1600px;margin:0 auto;height:100vh;height:100svh;min-height:420px;border-radius:0;overflow:hidden;background:#ffffff;color:#18181b}
-nav{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:flex-end;padding:calc(18px + env(safe-area-inset-top,0px)) 28px 18px;z-index:6;font-size:14px;gap:6px}
+nav{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:1600px;box-sizing:border-box;display:flex;align-items:center;justify-content:flex-end;padding:calc(16px + env(safe-area-inset-top,0px)) 28px 14px;z-index:100;font-size:14px;gap:6px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
 nav .logo{margin-right:auto;height:clamp(34px,4.5vw,60px);width:auto;display:block}
 #loader{position:fixed;inset:0;z-index:9999;background:#ffffff;display:grid;place-items:center;transition:opacity .6s ease,visibility .6s ease}
 #loader.hide{opacity:0;visibility:hidden;pointer-events:none}
@@ -96,20 +218,253 @@ nav > span.on{color:#18181b;opacity:1;font-weight:700}
     </span>
   </div>
 </div>
+<div class="prog" id="pg"></div>
+<nav>
+  <img src="Logo.png" alt="The Yellow Chilli" class="logo">
+  <span class="on" data-scroll="#sc">Home</span><span data-scroll="#about">About</span><span data-scroll="#menu">Menu</span><span data-scroll="#specials">Specials</span><span>Catering</span><span data-scroll="#gallery">Gallery</span><span data-scroll="#contact">Reserve</span><span data-scroll="#contact">Contact</span>
+</nav>
 <div class="scroller" id="sc">
 <div class="banner" id="b">
-  <div class="prog" id="pg"></div>
-  <nav>
-    <img src="Logo.png" alt="The Yellow Chilli" class="logo">
-    <span class="on">Home</span><span>About</span><span>Menu</span><span>Specials</span><span>Catering</span><span>Gallery</span><span>Reserve</span><span>Contact</span>
-  </nav>
   <div class="title" id="t"></div>
   <div class="plate" id="pl"></div>
   <div id="floats"></div>
   <div class="dots" id="dots"></div>
 </div>
 </div>
-<section class="next"><h2>Bold spices, plated fresh</h2><p>Yellow Chilli Kitchen — signature plates, tandoor grills &amp; aromatic curries.</p></section>
+<section class="about" id="about">
+  <div class="about-vis">
+    <img src="images/plate-thali.png" alt="The Yellow Chilli Signature Thali" class="about-plate">
+    <img src="images/ing-yellowchilli.png" alt="" class="about-ing i1">
+    <img src="images/ing-staranise.png" alt="" class="about-ing i2">
+    <img src="images/ing-cilantro.png" alt="" class="about-ing i3">
+  </div>
+  <div class="about-copy">
+    <div class="about-eyebrow">About Us</div>
+    <h2>Redefining Indian Food, One Plate at a Time</h2>
+    <p>At <strong>The Yellow Chilli</strong>, every dish begins with hand-roasted whole spices, heirloom recipes, and the unmistakable warmth of fresh yellow chillies. Our kitchen brings together smoky clay-oven tandoor classics and slow-simmered regional curries with a vibrant modern touch.</p>
+    <p>From aromatic saffron biryanis to sizzling wok-tossed plates, we craft every meal fresh to order using honest ingredients and bold, balanced flavors.</p>
+    <div class="about-stats">
+      <div class="about-stat"><b>40+</b><span>Signature Dishes</span></div>
+      <div class="about-stat"><b>100%</b><span>Fresh Whole Spices</span></div>
+      <div class="about-stat"><b>15+</b><span>Years of Craft</span></div>
+    </div>
+  </div>
+</section>
+<section class="menu" id="menu">
+  <div class="menu-head">
+    <div>
+      <div class="about-eyebrow">Our Menu</div>
+      <h2>Crafted Fresh from the Kitchen</h2>
+    </div>
+    <div class="menu-tabs" id="mtabs">
+      <button class="menu-tab on" data-cat="all">All</button>
+      <button class="menu-tab" data-cat="tandoor">Tandoor &amp; Grills</button>
+      <button class="menu-tab" data-cat="curry">Curries</button>
+      <button class="menu-tab" data-cat="biryani">Biryani &amp; Rice</button>
+      <button class="menu-tab" data-cat="wok">Wok &amp; Specials</button>
+    </div>
+  </div>
+  <div class="menu-grid" id="mgrid">
+    <article class="menu-card" data-cat="tandoor">
+      <img src="images/plate-tandoori.png" alt="Tandoori Chicken Tikka" class="menu-img">
+      <div class="menu-body">
+        <div class="menu-top"><h3>Tandoori Chicken Tikka</h3><b>$18</b></div>
+        <p>Charred clay-oven chicken skewers, mint chutney, pickled red onion &amp; lemon.</p>
+        <span class="menu-tag">Signature</span>
+      </div>
+    </article>
+    <article class="menu-card" data-cat="curry">
+      <img src="images/plate-thali.png" alt="Royal Indian Thali" class="menu-img">
+      <div class="menu-body">
+        <div class="menu-top"><h3>Royal Indian Thali</h3><b>$24</b></div>
+        <p>Trio of rich house curries, spiced raita, soft rotis, gulab jamun &amp; crispy garnish.</p>
+        <span class="menu-tag">Chef's Special</span>
+      </div>
+    </article>
+    <article class="menu-card" data-cat="biryani">
+      <img src="images/plate-biryani.png" alt="Saffron Dum Biryani" class="menu-img">
+      <div class="menu-body">
+        <div class="menu-top"><h3>Saffron Dum Biryani</h3><b>$22</b></div>
+        <p>Aged basmati rice slow-cooked with saffron, roasted cashews, crispy shallots &amp; mint.</p>
+        <span class="menu-tag">Popular</span>
+      </div>
+    </article>
+    <article class="menu-card" data-cat="wok">
+      <img src="images/plate-chilliwok.png" alt="Crispy Chilli Paneer Wok" class="menu-img">
+      <div class="menu-body">
+        <div class="menu-top"><h3>Crispy Chilli Paneer</h3><b>$19</b></div>
+        <p>Wok-tossed cottage cheese in glossy yellow chilli glaze with bell peppers &amp; sesame.</p>
+        <span class="menu-tag">Vegetarian • Spicy</span>
+      </div>
+    </article>
+    <article class="menu-card" data-cat="curry">
+      <div class="menu-icon">YC</div>
+      <div class="menu-body">
+        <div class="menu-top"><h3>Yellow Chilli Butter Masala</h3><b>$20</b></div>
+        <p>Velvety tomato-cashew gravy finished with golden butter, fenugreek &amp; fresh cream.</p>
+        <span class="menu-tag">House Favorite</span>
+      </div>
+    </article>
+    <article class="menu-card" data-cat="tandoor">
+      <div class="menu-icon">YC</div>
+      <div class="menu-body">
+        <div class="menu-top"><h3>Smoky Paneer Tikka</h3><b>$17</b></div>
+        <p>Marinated cottage cheese &amp; bell peppers blistered over charcoal with yellow chilli spice.</p>
+        <span class="menu-tag">Vegetarian</span>
+      </div>
+    </article>
+    <article class="menu-card" data-cat="biryani">
+      <div class="menu-icon">YC</div>
+      <div class="menu-body">
+        <div class="menu-top"><h3>Hyderabadi Subz Biryani</h3><b>$19</b></div>
+        <p>Fragrant saffron rice layered with seasonal vegetables, star anise &amp; cardamom.</p>
+        <span class="menu-tag">Vegetarian</span>
+      </div>
+    </article>
+    <article class="menu-card" data-cat="wok">
+      <div class="menu-icon">YC</div>
+      <div class="menu-body">
+        <div class="menu-top"><h3>Garlic Chilli Hakka Noodles</h3><b>$16</b></div>
+        <p>High-flame wok noodles tossed with roasted garlic, scallions &amp; crushed yellow chillies.</p>
+        <span class="menu-tag">Spicy</span>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="specials" id="specials">
+  <div class="specials-inner" id="spTx">
+    <div class="specials-eyebrow">Chef's Special Recipe</div>
+    <h2>The Yellow Chilli Secret</h2>
+    <p>Sun-ripened yellow chillies, slow-simmered vine tomatoes, roasted fenugreek leaves, and hand-pounded garam masala come together in our signature velvety makhani reduction — finished with cultured butter and a swirl of fresh cream.</p>
+    <div class="specials-notes">
+      <span class="specials-note">4-Hour Slow Simmer</span>
+      <span class="specials-note">Sun-Dried Yellow Chillies</span>
+      <span class="specials-note">Stone-Ground Spices</span>
+    </div>
+  </div>
+</section>
+<section class="gal-scroller" id="gallery">
+<div class="gallery">
+  <div class="gallery-head">
+    <div>
+      <div class="about-eyebrow">Gallery</div>
+      <h2>From Our Kitchen Table</h2>
+    </div>
+  </div>
+  <div class="gal-track" id="galTrack">
+    <div class="gal-card"><img src="images/gal-tikka.jpg" alt="Paneer Tikka"><span class="gal-label">Paneer Tikka</span></div>
+    <div class="gal-card"><img src="images/gal-butter.jpg" alt="Butter Masala"><span class="gal-label">Butter Masala</span></div>
+    <div class="gal-card"><img src="images/gal-feast.jpg" alt="Chef's Feast"><span class="gal-label">Chef's Feast</span></div>
+    <div class="gal-card"><img src="images/gal-dosa.jpg" alt="Masala Dosa"><span class="gal-label">Masala Dosa</span></div>
+    <div class="gal-card"><img src="images/gal-skewers.jpg" alt="Tandoori Skewers"><span class="gal-label">Tandoori Skewers</span></div>
+    <div class="gal-card"><img src="images/gal-grill.jpg" alt="Charcoal Grill"><span class="gal-label">Charcoal Grill</span></div>
+  </div>
+</div>
+</section>
+<section class="blog" id="blog">
+  <div class="blog-head">
+    <div>
+      <div class="about-eyebrow">From Our Journal</div>
+      <h2>Stories, Spices &amp; Kitchen Notes</h2>
+    </div>
+  </div>
+  <div class="blog-grid">
+    <article class="blog-card">
+      <div class="blog-thumb"><img src="images/gal-feast.jpg" alt="The Secret Behind Our Yellow Chilli Spice Blend"></div>
+      <div class="blog-body">
+        <div class="blog-meta">Spice Craft • 4 min read</div>
+        <h3>The Secret Behind Our Sun-Dried Yellow Chilli Blend</h3>
+        <p>Why yellow chillies bring fruity warmth and golden color without overwhelming the delicate balance of whole roasted spices.</p>
+        <span class="blog-more">Read More →</span>
+      </div>
+    </article>
+    <article class="blog-card">
+      <div class="blog-thumb"><img src="images/gal-tikka.jpg" alt="Mastering the Clay Tandoor"></div>
+      <div class="blog-body">
+        <div class="blog-meta">Tandoor • 3 min read</div>
+        <h3>Mastering the Clay Tandoor for Smoky Paneer &amp; Skewers</h3>
+        <p>How high-heat charcoal and a yogurt-chilli marinade lock in juiciness while creating that signature charred crust.</p>
+        <span class="blog-more">Read More →</span>
+      </div>
+    </article>
+    <article class="blog-card">
+      <div class="blog-thumb"><img src="images/gal-butter.jpg" alt="Slow-Simmered Makhani Reduction"></div>
+      <div class="blog-body">
+        <div class="blog-meta">Chef's Table • 5 min read</div>
+        <h3>Why Great Makhani Gravy Takes Four Hours of Patience</h3>
+        <p>Inside our morning prep: vine-ripened tomatoes, toasted fenugreek, and slow-simmered cream for a velvety finish.</p>
+        <span class="blog-more">Read More →</span>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <div class="about-eyebrow">Contact Us</div>
+    <h2>Visit The Yellow Chilli</h2>
+    <p>Planning a family dinner, private celebration, or table reservation? Reach out to our team and we'll make it unforgettable.</p>
+    <div class="contact-list">
+      <div class="contact-item"><b>Location</b><span>245 Spice Avenue, Downtown District</span></div>
+      <div class="contact-item"><b>Opening Hours</b><span>Tue – Sun: 11:30 AM – 11:00 PM</span></div>
+      <div class="contact-item"><b>Phone &amp; Email</b><span>+1 (555) 234-8910 • hello@theyellowchilli.com</span></div>
+    </div>
+  </div>
+  <form class="contact-form" id="cform">
+    <div class="form-row">
+      <label>Full Name<input type="text" required placeholder="Your name"></label>
+      <label>Email Address<input type="email" required placeholder="you@example.com"></label>
+    </div>
+    <div class="form-row">
+      <label>Phone Number<input type="tel" placeholder="+1 (555) 000-0000"></label>
+      <label>Guests / Subject<input type="text" placeholder="Table for 4 / Inquiry"></label>
+    </div>
+    <label>Message<textarea required placeholder="Tell us your preferred date, time, or question..."></textarea></label>
+    <button type="submit" class="contact-btn">Send Message</button>
+    <div class="contact-msg" id="cmsg">Thank you! Your message has been received by The Yellow Chilli team.</div>
+  </form>
+</section>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="Logo.png" alt="The Yellow Chilli"></div>
+        <p>Handcrafted Indian cuisine blending heirloom whole spices, smoky tandoor grills, and vibrant modern plating.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li data-scroll="#sc">Home</li>
+          <li data-scroll="#about">About Us</li>
+          <li data-scroll="#menu">Our Menu</li>
+          <li data-scroll="#specials">Special Recipe</li>
+          <li data-scroll="#gallery">Gallery</li>
+          <li data-scroll="#blog">Blog</li>
+          <li data-scroll="#contact">Contact</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li>Tue – Fri: 11:30 AM – 10:30 PM</li>
+          <li>Sat – Sun: 11:30 AM – 11:30 PM</li>
+          <li>Monday: Closed</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <ul>
+          <li>245 Spice Avenue, Downtown District</li>
+          <li>+1 (555) 234-8910</li>
+          <li>hello@theyellowchilli.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 The Yellow Chilli. All rights reserved.</span>
+      <span>Redefining Indian Food</span>
+    </div>
+  </div>
+</footer>
 <script>
 var T=[
  {
@@ -210,10 +565,35 @@ function go(n){
 
 function span(){return Math.max(1,$('sc').offsetHeight-innerHeight)}
 function prog(){var sc=$('sc');return Math.min(1,Math.max(0,-sc.getBoundingClientRect().top/span()))}
-function onScroll(){var p=prog();$('pg').style.width=(p*100)+'%';go(Math.min(T.length-1,Math.floor(p*T.length)))}
+function onScroll(){
+ var p=prog();$('pg').style.width=(p*100)+'%';go(Math.min(T.length-1,Math.floor(p*T.length)));
+ var gal=$('gallery'),gt=$('galTrack');
+ if(gal&&gt){
+  var gSpan=Math.max(1,gal.offsetHeight-innerHeight);
+  var gp=Math.min(1,Math.max(0,-gal.getBoundingClientRect().top/gSpan));
+  var maxShift=Math.max(0,gt.scrollWidth-innerWidth+40);
+  gt.style.transform='translate3d('+(-gp*maxShift).toFixed(1)+'px,0,0)';
+ }
+}
 function jump(n){scrollTo({top:$('sc').offsetTop+(n+.5)/T.length*span(),behavior:'smooth'})}
 
 $('dots').onclick=function(e){if(e.target.dataset.i!==undefined)jump(+e.target.dataset.i)};
+document.querySelectorAll('[data-scroll]').forEach(function(el){
+ el.onclick=function(){var t=document.querySelector(el.dataset.scroll);if(t)t.scrollIntoView({behavior:'smooth'})};
+});
+$('mtabs').onclick=function(e){
+ var btn=e.target.closest('.menu-tab');if(!btn)return;
+ var cat=btn.dataset.cat;
+ document.querySelectorAll('.menu-tab').forEach(function(b){b.classList.toggle('on',b===btn)});
+ document.querySelectorAll('#mgrid .menu-card').forEach(function(c){
+  c.classList.toggle('hide',cat!=='all'&&c.dataset.cat!==cat);
+ });
+};
+$('cform').onsubmit=function(e){
+ e.preventDefault();
+ $('cmsg').classList.add('show');
+ this.reset();
+};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 show(true);onScroll();
 setTimeout(function(){var ld=$('loader');if(ld)ld.classList.add('hide')},2400);

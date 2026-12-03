@@ -129,6 +129,13 @@ function onScroll() {
   var p = prog();
   $('pg').style.width = (p * 100) + '%';
   go(Math.min(T.length - 1, Math.floor(p * T.length)));
+  var gal = $('gallery'), gt = $('galTrack');
+  if (gal && gt) {
+    var gSpan = Math.max(1, gal.offsetHeight - innerHeight);
+    var gp = Math.min(1, Math.max(0, -gal.getBoundingClientRect().top / gSpan));
+    var maxShift = Math.max(0, gt.scrollWidth - innerWidth + 40);
+    gt.style.transform = 'translate3d(' + (-gp * maxShift).toFixed(1) + 'px,0,0)';
+  }
 }
 
 function jump(n) {
@@ -136,6 +143,34 @@ function jump(n) {
 }
 
 $('dots').onclick = function (e) { if (e.target.dataset.i !== undefined) jump(+e.target.dataset.i); };
+document.querySelectorAll('[data-scroll]').forEach(function (el) {
+  el.onclick = function () {
+    var t = document.querySelector(el.dataset.scroll);
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  };
+});
+
+var mtabs = $('mtabs');
+if (mtabs) {
+  mtabs.onclick = function (e) {
+    var btn = e.target.closest('.menu-tab');
+    if (!btn) return;
+    var cat = btn.dataset.cat;
+    document.querySelectorAll('.menu-tab').forEach(function (b) { b.classList.toggle('on', b === btn); });
+    document.querySelectorAll('#mgrid .menu-card').forEach(function (c) {
+      c.classList.toggle('hide', cat !== 'all' && c.dataset.cat !== cat);
+    });
+  };
+}
+
+var cform = $('cform');
+if (cform) {
+  cform.onsubmit = function (e) {
+    e.preventDefault();
+    $('cmsg').classList.add('show');
+    cform.reset();
+  };
+}
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 show(true);
