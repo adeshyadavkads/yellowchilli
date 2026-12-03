@@ -72,32 +72,35 @@ nav {
   right: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: calc(18px + env(safe-area-inset-top, 0px)) 24px 18px;
+  justify-content: flex-end;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) 28px 18px;
   z-index: 6;
-  font-size: 13px;
-  gap: 4px;
+  font-size: 14px;
+  gap: 6px;
 }
 
 nav .logo {
-  position: absolute;
-  left: 24px;
+  margin-right: auto;
   height: clamp(34px, 4.5vw, 48px);
   width: auto;
   display: block;
 }
 
 nav span {
-  padding: 6px 14px;
-  border-radius: 99px;
-  opacity: .7;
+  padding: 6px 12px;
+  opacity: .68;
   cursor: pointer;
+  transition: opacity .2s, color .2s;
+}
+
+nav span:hover {
+  opacity: 1;
 }
 
 nav span.on {
-  background: #18181b;
-  color: #fff;
+  color: #18181b;
   opacity: 1;
+  font-weight: 700;
 }
 
 .title {
@@ -224,6 +227,7 @@ nav span.on {
 }
 
 @media (max-width: 640px) {
+  nav { justify-content: center; }
   nav span { display: none; }
-  nav .logo { position: static; }
+  nav .logo { margin-right: 0; }
 }
