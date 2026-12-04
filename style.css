@@ -620,6 +620,38 @@ body {
   max-width: 300px;
 }
 
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--brand-yellow);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(252, 186, 0, .28);
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+
+.footer-social a:hover {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.footer-social svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
 .footer-col h4 {
   font-size: 13px;
   text-transform: uppercase;
