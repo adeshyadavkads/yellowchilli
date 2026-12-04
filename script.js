@@ -8,12 +8,12 @@ var T = [
     fl: ['yellowchilli', 'lemon', 'onion', 'cilantro', 'yellowchilli', 'lemon']
   },
   {
-    n: 'THALI',
-    img: 'images/plate-thali.png',
+    n: 'PANEER TIKKA',
+    img: 'images/plate-paneer.png',
     round: false,
-    price: '$24',
-    d: 'Royal Indian thali with rich curries, raita, soft rotis, gulab jamun & crispy garnish.',
-    fl: ['redchilli', 'garlic', 'cilantro', 'onion', 'staranise', 'yellowchilli']
+    price: '$20',
+    d: 'Golden grilled paneer skewers in rich yellow masala curry with herb basmati rice & crisp red onion.',
+    fl: ['yellowchilli', 'onion', 'cilantro', 'garlic', 'redchilli', 'onion']
   },
   {
     n: 'BIRYANI',
@@ -75,7 +75,7 @@ function floats(t) {
 
 function letters(n) {
   return n.split('').map(function (ch, k) {
-    return '<i style="transition-delay:' + (k * 35) + 'ms">' + ch + '</i>';
+    return '<i style="transition-delay:' + (k * 35) + 'ms">' + (ch === ' ' ? '&nbsp;' : ch) + '</i>';
   }).join('');
 }
 
@@ -151,8 +151,8 @@ $('prev').onclick = function () { jump((i - 1 + T.length) % T.length); };
 $('next').onclick = function () { jump((i + 1) % T.length); };
 document.querySelectorAll('[data-scroll]').forEach(function (el) {
   el.onclick = function () {
-    if (el.parentElement && el.parentElement.tagName === 'NAV') {
-      document.querySelectorAll('nav > span').forEach(function (s) { s.classList.remove('on'); });
+    if (el.closest('.nav-links')) {
+      document.querySelectorAll('.nav-links > span').forEach(function (s) { s.classList.remove('on'); });
       el.classList.add('on');
     }
     var t = document.querySelector(el.dataset.scroll);
