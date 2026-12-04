@@ -168,6 +168,34 @@ if (cform) {
     cform.reset();
   };
 }
+var rmodal = $('reserveModal'), rbtn = $('openReserve'), rclose = $('closeReserve'), rback = $('reserveBackdrop'), rform = $('rform'), rmsg = $('rmsg'), rdate = $('rdate');
+if (rdate) rdate.min = new Date().toISOString().split('T')[0];
+function openReserve() {
+  if (!rmodal) return;
+  rmodal.classList.add('open');
+  rmodal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  if (rmsg) rmsg.classList.remove('show');
+  setTimeout(function () { if ($('rname')) $('rname').focus(); }, 180);
+}
+function closeReserve() {
+  if (!rmodal || !rmodal.classList.contains('open')) return;
+  rmodal.classList.remove('open');
+  rmodal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+  if (rbtn) rbtn.focus();
+}
+if (rbtn) rbtn.onclick = openReserve;
+if (rclose) rclose.onclick = closeReserve;
+if (rback) rback.onclick = closeReserve;
+addEventListener('keydown', function (e) { if (e.key === 'Escape') closeReserve(); });
+if (rform) {
+  rform.onsubmit = function (e) {
+    e.preventDefault();
+    if (rmsg) rmsg.classList.add('show');
+    rform.reset();
+  };
+}
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 show(true);

@@ -35,12 +35,116 @@
       position: relative
     }
 
+    .dish-strip {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      overflow: hidden;
+      background: #fffdf8;
+      border-top: 1px solid rgba(252, 186, 0, .28);
+      border-bottom: 1px solid rgba(195, 11, 18, .12);
+      padding: 18px 0;
+      user-select: none
+    }
+
+    .strip-track {
+      display: flex;
+      width: max-content;
+      animation: stripScroll 32s linear infinite;
+      will-change: transform
+    }
+
+    .dish-strip:hover .strip-track {
+      animation-play-state: paused
+    }
+
+    .strip-group {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      padding-right: 44px
+    }
+
+    .strip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform .2s ease
+    }
+
+    .strip-item:hover {
+      transform: translateY(-2px)
+    }
+
+    .strip-item img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      border: 2px solid rgba(252, 186, 0, .45);
+      box-shadow: 0 4px 12px rgba(19, 18, 19, .12);
+      flex: 0 0 auto;
+      display: block
+    }
+
+    .strip-item span {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: color .2s
+    }
+
+    .strip-item:hover span {
+      color: var(--brand-red)
+    }
+
+    @keyframes stripScroll {
+      from {
+        transform: translate3d(0, 0, 0)
+      }
+
+      to {
+        transform: translate3d(-50%, 0, 0)
+      }
+    }
+
+    @media (max-width:640px) {
+      .dish-strip {
+        padding: 14px 0
+      }
+
+      .strip-group {
+        gap: 28px;
+        padding-right: 28px
+      }
+
+      .strip-item img {
+        width: 40px;
+        height: 40px
+      }
+
+      .strip-item span {
+        font-size: 12px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .strip-track {
+        animation: none
+      }
+    }
+
     .about {
       max-width: 1600px;
       margin: 0 auto;
       padding: 96px 40px;
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
+      grid-template-columns: 1.15fr 1fr;
       gap: clamp(32px, 5vw, 72px);
       align-items: center;
       background: #faf7f0;
@@ -54,9 +158,11 @@
 
     .about-plate {
       width: 100%;
-      height: clamp(320px, 34vw, 460px);
+      height: auto;
+      aspect-ratio: 16 / 9;
       border-radius: 7px;
       object-fit: cover;
+      object-position: center bottom;
       display: block;
       box-shadow: 0 22px 44px rgba(0, 0, 0, .14)
     }
@@ -69,7 +175,7 @@
       font-weight: 700;
       letter-spacing: .18em;
       text-transform: uppercase;
-      color: var(--brand-red);
+      color: var(--ink);
       margin-bottom: 14px
     }
 
@@ -85,7 +191,7 @@
       line-height: 1.12;
       margin: 0 0 18px;
       letter-spacing: -.02em;
-      color: var(--brand-yellow)
+      color: var(--brand-red)
     }
 
     .about-copy p {
@@ -102,13 +208,13 @@
       gap: 18px;
       margin-top: 30px;
       padding-top: 26px;
-      border-top: 1px solid rgba(195, 11, 18, .15)
+      border-top: 1px solid rgba(252, 186, 0, .35)
     }
 
     .about-stat b {
       display: block;
       font-size: clamp(24px, 3vw, 34px);
-      color: var(--brand-red);
+      color: var(--brand-yellow);
       line-height: 1.1
     }
 
@@ -149,7 +255,7 @@
       line-height: 1.12;
       margin: 0;
       letter-spacing: -.02em;
-      color: var(--brand-yellow)
+      color: var(--brand-red)
     }
 
     .menu-grid {
@@ -202,8 +308,8 @@
       font-weight: 700;
       margin: 0;
       padding-left: 10px;
-      border-left: 3px solid var(--brand-red);
-      color: var(--brand-yellow);
+      border-left: 3px solid var(--brand-yellow);
+      color: #fff;
       letter-spacing: -.01em
     }
 
@@ -246,7 +352,7 @@
       font-weight: 700;
       letter-spacing: .2em;
       text-transform: uppercase;
-      color: var(--brand-red);
+      color: var(--ink);
       margin-bottom: 14px
     }
 
@@ -263,8 +369,7 @@
       line-height: 1.1;
       margin: 0 0 18px;
       letter-spacing: -.02em;
-      color: var(--brand-yellow);
-      text-shadow: 0 2px 10px rgba(19, 18, 19, .14)
+      color: var(--brand-red)
     }
 
     .specials-inner p {
@@ -332,7 +437,7 @@
       line-height: 1.12;
       margin: 0;
       letter-spacing: -.02em;
-      color: var(--brand-yellow)
+      color: var(--brand-red)
     }
 
     .gal-track {
@@ -431,7 +536,7 @@
       line-height: 1.12;
       margin: 0;
       letter-spacing: -.02em;
-      color: var(--brand-yellow)
+      color: var(--brand-red)
     }
 
     .blog-grid {
@@ -489,7 +594,7 @@
       font-size: 20px;
       line-height: 1.35;
       margin: 0 0 10px;
-      color: var(--brand-yellow)
+      color: #fff
     }
 
     .blog-body p {
@@ -505,12 +610,12 @@
       gap: 6px;
       font-size: 13px;
       font-weight: 700;
-      color: #fff;
+      color: var(--brand-yellow);
       cursor: pointer
     }
 
     .blog-more:hover {
-      color: var(--brand-yellow)
+      color: #fff
     }
 
     @media (max-width:640px) {
@@ -534,7 +639,7 @@
       line-height: 1.12;
       margin: 0 0 16px;
       letter-spacing: -.02em;
-      color: var(--brand-yellow)
+      color: var(--brand-red)
     }
 
     .contact-info>p {
@@ -597,7 +702,7 @@
     .contact-btn {
       border: 0;
       border-radius: 99px;
-      background: var(--brand-red);
+      background: var(--brand-yellow);
       color: #fff;
       font: 600 14px 'Poppins', system-ui, sans-serif;
       padding: 14px 28px;
@@ -607,8 +712,8 @@
     }
 
     .contact-btn:hover {
-      background: var(--brand-yellow);
-      color: var(--ink)
+      background: var(--brand-red);
+      color: #fff
     }
 
     .contact-msg {
@@ -620,6 +725,185 @@
 
     .contact-msg.show {
       display: block
+    }
+
+    body.modal-open {
+      overflow: hidden
+    }
+
+    .reserve-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      visibility: hidden;
+      pointer-events: none;
+      transition: visibility .3s ease
+    }
+
+    .reserve-modal.open {
+      visibility: visible;
+      pointer-events: auto
+    }
+
+    .reserve-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(19, 18, 19, .52);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity .3s ease
+    }
+
+    .reserve-modal.open .reserve-backdrop {
+      opacity: 1
+    }
+
+    .reserve-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100vw);
+      box-sizing: border-box;
+      background: #fff;
+      border-top: 4px solid var(--brand-red);
+      box-shadow: -18px 0 48px rgba(19, 18, 19, .22);
+      padding: calc(28px + env(safe-area-inset-top, 0px)) 32px 32px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transform: translateX(100%);
+      transition: transform .34s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    .reserve-modal.open .reserve-drawer {
+      transform: translateX(0)
+    }
+
+    .reserve-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px
+    }
+
+    .reserve-head h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.15;
+      margin: 0 0 8px;
+      letter-spacing: -.02em;
+      color: var(--brand-red)
+    }
+
+    .reserve-sub {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #52525b;
+      margin: 0
+    }
+
+    .reserve-close {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--brand-yellow);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .2s, transform .2s
+    }
+
+    .reserve-close:hover {
+      background: var(--brand-red);
+      transform: rotate(90deg)
+    }
+
+    .reserve-close svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      fill: none
+    }
+
+    .reserve-form {
+      display: grid;
+      gap: 14px
+    }
+
+    .reserve-form label {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .reserve-form input,
+    .reserve-form select,
+    .reserve-form textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(19, 18, 19, .16);
+      font: 500 14px 'Poppins', system-ui, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s
+    }
+
+    .reserve-form input:focus,
+    .reserve-form select:focus,
+    .reserve-form textarea:focus {
+      border-color: var(--brand-red);
+      box-shadow: 0 0 0 3px rgba(252, 186, 0, .25)
+    }
+
+    .reserve-form textarea {
+      min-height: 84px;
+      resize: vertical
+    }
+
+    .reserve-submit {
+      width: 100%;
+      margin-top: 4px;
+      border: 0;
+      border-radius: 99px;
+      background: var(--brand-yellow);
+      color: #fff;
+      font: 600 14px 'Poppins', system-ui, sans-serif;
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: background .2s, color .2s
+    }
+
+    .reserve-submit:hover {
+      background: var(--brand-red);
+      color: #fff
+    }
+
+    .reserve-msg {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand-green);
+      display: none
+    }
+
+    .reserve-msg.show {
+      display: block
+    }
+
+    @media (max-width:640px) {
+      .reserve-drawer {
+        padding: calc(22px + env(safe-area-inset-top, 0px)) 20px 24px
+      }
     }
 
     .site-footer {
@@ -677,9 +961,9 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      color: var(--brand-yellow);
-      background: rgba(255, 255, 255, .07);
-      border: 1px solid rgba(252, 186, 0, .28);
+      color: #fff;
+      background: var(--brand-yellow);
+      border: 1px solid var(--brand-yellow);
       transition: background .2s, color .2s, border-color .2s, transform .2s
     }
 
@@ -809,7 +1093,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 28px 14px;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 40px 14px;
       font-size: 18px;
       gap: 16px
     }
@@ -864,7 +1148,7 @@
     .nav-btn {
       border: 0;
       border-radius: 99px;
-      background: var(--brand-red);
+      background: var(--brand-yellow);
       color: #fff;
       font: 600 14px 'Poppins', system-ui, sans-serif;
       padding: 12px 24px;
@@ -874,8 +1158,8 @@
     }
 
     .nav-btn:hover {
-      background: var(--brand-yellow);
-      color: var(--ink);
+      background: var(--brand-red);
+      color: #fff;
       transform: translateY(-1px)
     }
 
@@ -900,6 +1184,10 @@
     }
 
     @media (max-width:860px) {
+      nav {
+        padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 12px
+      }
+
       .nav-links {
         display: none
       }
@@ -1161,10 +1449,10 @@
 
     .hero-copy {
       position: absolute;
-      left: clamp(84px, 10%, 160px);
+      left: 40px;
       top: 50%;
       transform: translateY(-50%);
-      max-width: 440px;
+      max-width: 460px;
       z-index: 4;
       display: flex;
       flex-direction: column;
@@ -1185,8 +1473,8 @@
     .title i {
       font-style: normal;
       display: inline-block;
-      color: var(--brand-yellow);
-      text-shadow: 0 2px 10px rgba(19, 18, 19, .08);
+      color: var(--brand-red);
+      text-shadow: 0 3px 12px rgba(195, 11, 18, .12);
       transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .6s, filter .6s
     }
 
@@ -1227,7 +1515,7 @@
       padding: 13px 28px;
       border-radius: 99px;
       border: 0;
-      background: var(--brand-red);
+      background: var(--brand-yellow);
       color: #fff;
       font: 600 14px 'Poppins', system-ui, sans-serif;
       cursor: pointer;
@@ -1245,8 +1533,8 @@
     }
 
     .hero-cta:hover {
-      background: var(--brand-yellow);
-      color: var(--ink)
+      background: var(--brand-red);
+      color: #fff
     }
 
     .plate {
@@ -1307,26 +1595,33 @@
       filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .18))
     }
 
-    .arrow {
+    .hero-arrows {
       position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
+      left: 40px;
+      bottom: 32px;
       z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .arrow {
       width: 46px;
       height: 46px;
       border-radius: 50%;
       border: 0;
-      background: rgba(252, 186, 0, .18);
-      color: var(--brand-red);
+      background: var(--brand-yellow);
+      color: #fff;
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: .2s
+      transition: background .2s, color .2s, transform .2s
     }
 
     .arrow:hover {
       background: var(--brand-red);
-      color: #fff
+      color: #fff;
+      transform: translateY(-1px)
     }
 
     .arrow svg {
@@ -1339,12 +1634,14 @@
       fill: none
     }
 
-    .arrow.prev {
-      left: 24px
-    }
+    @media (max-width:860px) {
+      .hero-copy {
+        left: 24px
+      }
 
-    .arrow.next {
-      right: 24px
+      .hero-arrows {
+        left: 24px
+      }
     }
 
     @media (max-width:768px) {
@@ -1356,11 +1653,17 @@
       .hero-copy {
         left: 24px;
         right: 24px;
-        top: 24%;
+        top: 16%;
         transform: none;
         max-width: none;
         align-items: center;
         text-align: center
+      }
+
+      .hero-arrows {
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%)
       }
 
       .title {
@@ -1370,7 +1673,14 @@
 
       .plate {
         left: 50%;
-        top: 64%
+        top: 62%
+      }
+    }
+
+    @media (max-width:640px) {
+      .hero-copy {
+        left: 20px;
+        right: 20px
       }
     }
   </style>
@@ -1409,7 +1719,7 @@
           data-scroll="#menu">Menu</span><span data-scroll="#specials">Specials</span><span>Catering</span><span
           data-scroll="#gallery">Gallery</span><span data-scroll="#contact">Contact</span>
       </div>
-      <button type="button" class="nav-btn" data-scroll="#contact">Reserve a Table</button>
+      <button type="button" class="nav-btn" id="openReserve">Reserve a Table</button>
     </nav>
   </header>
   <div class="scroller" id="sc">
@@ -1421,17 +1731,43 @@
       </div>
       <div class="plate" id="pl"></div>
       <div id="floats"></div>
-      <button class="arrow prev" id="prev" aria-label="Previous dish"><svg viewBox="0 0 24 24">
-          <polyline points="15 18 9 12 15 6" />
-        </svg></button>
-      <button class="arrow next" id="next" aria-label="Next dish"><svg viewBox="0 0 24 24">
-          <polyline points="9 18 15 12 9 6" />
-        </svg></button>
+      <div class="hero-arrows">
+        <button class="arrow prev" id="prev" aria-label="Previous dish"><svg viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg></button>
+        <button class="arrow next" id="next" aria-label="Next dish"><svg viewBox="0 0 24 24">
+            <polyline points="9 18 15 12 9 6" />
+          </svg></button>
+      </div>
     </div>
   </div>
+  <section class="dish-strip" aria-label="Signature Dishes">
+    <div class="strip-track">
+      <div class="strip-group">
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-tandoori.png" alt="Tandoor"><span>Tandoor</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-paneer.png" alt="Paneer Tikka"><span>Paneer Tikka</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-biryani.png" alt="Dum Biryani"><span>Dum Biryani</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-chilliwok.png" alt="Chilli Wok"><span>Chilli Wok</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-thali.png" alt="Royal Thali"><span>Royal Thali</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-makhani.png" alt="Butter Masala"><span>Butter Masala</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/menu-dosa.jpg" alt="Masala Dosa"><span>Masala Dosa</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/gal-skewers.jpg" alt="Tandoori Skewers"><span>Skewers</span></div>
+      </div>
+      <div class="strip-group" aria-hidden="true">
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-tandoori.png" alt=""><span>Tandoor</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-paneer.png" alt=""><span>Paneer Tikka</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-biryani.png" alt=""><span>Dum Biryani</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-chilliwok.png" alt=""><span>Chilli Wok</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-thali.png" alt=""><span>Royal Thali</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/plate-makhani.png" alt=""><span>Butter Masala</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/menu-dosa.jpg" alt=""><span>Masala Dosa</span></div>
+        <div class="strip-item" data-scroll="#menu"><img src="images/gal-skewers.jpg" alt=""><span>Skewers</span></div>
+      </div>
+    </div>
+  </section>
   <section class="about" id="about">
     <div class="about-vis">
-      <img src="images/about-hotel.jpg" alt="The Yellow Chilli Restaurant Exterior" class="about-plate">
+      <img src="images/about-hotel.png" alt="The Yellow Chilli Restaurant Exterior" class="about-plate">
     </div>
     <div class="about-copy">
       <div class="about-eyebrow">About Us</div>
@@ -1691,6 +2027,58 @@
       </div>
     </div>
   </footer>
+  <div class="reserve-modal" id="reserveModal" aria-hidden="true">
+    <div class="reserve-backdrop" id="reserveBackdrop"></div>
+    <aside class="reserve-drawer" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">
+      <div class="reserve-head">
+        <div>
+          <div class="about-eyebrow">Table Reservation</div>
+          <h2 id="reserveTitle">Reserve a Table</h2>
+          <p class="reserve-sub">Book your table at The Yellow Chilli for lunch, dinner, or special celebrations.</p>
+        </div>
+        <button type="button" class="reserve-close" id="closeReserve" aria-label="Close reservation form">
+          <svg viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form class="reserve-form" id="rform">
+        <label>Full Name<input type="text" id="rname" required placeholder="Your name"></label>
+        <div class="form-row">
+          <label>Email Address<input type="email" required placeholder="you@example.com"></label>
+          <label>Phone Number<input type="tel" required placeholder="+1 (555) 000-0000"></label>
+        </div>
+        <div class="form-row">
+          <label>Date<input type="date" id="rdate" required></label>
+          <label>Time
+            <select required>
+              <option value="">Select time</option>
+              <option>12:00 PM</option>
+              <option>1:30 PM</option>
+              <option>6:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:30 PM</option>
+              <option>9:30 PM</option>
+            </select>
+          </label>
+        </div>
+        <label>Guests
+          <select required>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5 Guests</option>
+            <option>6 Guests</option>
+            <option>8+ Guests (Large Party)</option>
+          </select>
+        </label>
+        <label>Special Requests<textarea placeholder="Seating preference, dietary notes, or celebration..."></textarea></label>
+        <button type="submit" class="reserve-submit">Confirm Reservation</button>
+        <div class="reserve-msg" id="rmsg">Thank you! Your table reservation request has been received by The Yellow Chilli team.</div>
+      </form>
+    </aside>
+  </div>
   <script>
     var T = [
       {
@@ -1819,6 +2207,34 @@
       $('cmsg').classList.add('show');
       this.reset();
     };
+    var rmodal = $('reserveModal'), rbtn = $('openReserve'), rclose = $('closeReserve'), rback = $('reserveBackdrop'), rform = $('rform'), rmsg = $('rmsg'), rdate = $('rdate');
+    if (rdate) rdate.min = new Date().toISOString().split('T')[0];
+    function openReserve() {
+      if (!rmodal) return;
+      rmodal.classList.add('open');
+      rmodal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      if (rmsg) rmsg.classList.remove('show');
+      setTimeout(function () { if ($('rname')) $('rname').focus(); }, 180);
+    }
+    function closeReserve() {
+      if (!rmodal || !rmodal.classList.contains('open')) return;
+      rmodal.classList.remove('open');
+      rmodal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (rbtn) rbtn.focus();
+    }
+    if (rbtn) rbtn.onclick = openReserve;
+    if (rclose) rclose.onclick = closeReserve;
+    if (rback) rback.onclick = closeReserve;
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') closeReserve(); });
+    if (rform) {
+      rform.onsubmit = function (e) {
+        e.preventDefault();
+        if (rmsg) rmsg.classList.add('show');
+        rform.reset();
+      };
+    }
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
     show(true); onScroll();
     setTimeout(function () { var ld = $('loader'); if (ld) ld.classList.add('hide') }, 2400);
