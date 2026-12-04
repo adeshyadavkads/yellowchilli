@@ -186,7 +186,7 @@
       line-height: 1.12;
       margin: 0 0 18px;
       letter-spacing: -.02em;
-      color: var(--brand-red)
+      color: var(--brand-yellow)
     }
 
     .about-copy p {
@@ -250,7 +250,7 @@
       line-height: 1.12;
       margin: 0;
       letter-spacing: -.02em;
-      color: var(--brand-red)
+      color: var(--brand-yellow)
     }
 
     .menu-grid {
@@ -303,8 +303,8 @@
       font-weight: 700;
       margin: 0;
       padding-left: 10px;
-      border-left: 3px solid var(--brand-yellow);
-      color: #fff;
+      border-left: 3px solid var(--brand-red);
+      color: var(--brand-yellow);
       letter-spacing: -.01em
     }
 
@@ -364,7 +364,8 @@
       line-height: 1.1;
       margin: 0 0 18px;
       letter-spacing: -.02em;
-      color: var(--brand-red)
+      color: var(--brand-yellow);
+      text-shadow: 0 2px 10px rgba(19, 18, 19, .14)
     }
 
     .specials-inner p {
@@ -432,7 +433,7 @@
       line-height: 1.12;
       margin: 0;
       letter-spacing: -.02em;
-      color: var(--brand-red)
+      color: var(--brand-yellow)
     }
 
     .gal-track {
@@ -531,7 +532,7 @@
       line-height: 1.12;
       margin: 0;
       letter-spacing: -.02em;
-      color: var(--brand-red)
+      color: var(--brand-yellow)
     }
 
     .blog-grid {
@@ -589,7 +590,7 @@
       font-size: 20px;
       line-height: 1.35;
       margin: 0 0 10px;
-      color: #fff
+      color: var(--brand-yellow)
     }
 
     .blog-body p {
@@ -605,12 +606,12 @@
       gap: 6px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--brand-yellow);
+      color: #fff;
       cursor: pointer
     }
 
     .blog-more:hover {
-      color: #fff
+      color: var(--brand-yellow)
     }
 
     @media (max-width:640px) {
@@ -634,7 +635,7 @@
       line-height: 1.12;
       margin: 0 0 16px;
       letter-spacing: -.02em;
-      color: var(--brand-red)
+      color: var(--brand-yellow)
     }
 
     .contact-info>p {
@@ -788,7 +789,7 @@
       line-height: 1.15;
       margin: 0 0 8px;
       letter-spacing: -.02em;
-      color: var(--brand-red)
+      color: var(--brand-yellow)
     }
 
     .reserve-sub {
@@ -1100,8 +1101,14 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, .94);
-      border-bottom: 1px solid rgba(195, 11, 18, .08);
+      background: linear-gradient(180deg, rgba(19, 18, 19, .58) 0%, rgba(19, 18, 19, 0) 100%);
+      border-bottom: 1px solid transparent;
+      transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease
+    }
+
+    header.scrolled {
+      background: rgba(255, 255, 255, .95);
+      border-bottom-color: rgba(195, 11, 18, .08);
       backdrop-filter: blur(10px)
     }
 
@@ -1125,6 +1132,18 @@
       display: block
     }
 
+    nav .logo-dark {
+      display: none
+    }
+
+    header.scrolled nav .logo-light {
+      display: none
+    }
+
+    header.scrolled nav .logo-dark {
+      display: block
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
@@ -1134,10 +1153,14 @@
     .nav-links>span {
       position: relative;
       padding: 6px 12px;
-      color: #52525b;
+      color: rgba(255, 255, 255, .92);
       cursor: pointer;
       white-space: nowrap;
       transition: color .25s
+    }
+
+    header.scrolled .nav-links>span {
+      color: #52525b
     }
 
     .nav-links>span::after {
@@ -1156,8 +1179,13 @@
 
     .nav-links>span:hover,
     .nav-links>span.on {
-      color: var(--brand-red);
+      color: var(--brand-yellow);
       font-weight: 600
+    }
+
+    header.scrolled .nav-links>span:hover,
+    header.scrolled .nav-links>span.on {
+      color: var(--brand-red)
     }
 
     .nav-links>span:hover::after,
@@ -1499,10 +1527,6 @@
       font-weight: 800;
       line-height: 1.06;
       letter-spacing: -.02em;
-      color: #fff
-    }
-
-    .hero-title span {
       color: var(--brand-yellow)
     }
 
@@ -1591,7 +1615,8 @@
   </div>
   <header>
     <nav>
-      <img src="Logo.png" alt="The Yellow Chilli" class="logo">
+      <img src="Logo-light.png" alt="The Yellow Chilli" class="logo logo-light">
+      <img src="Logo.png" alt="The Yellow Chilli" class="logo logo-dark">
       <div class="nav-links">
         <span class="on" data-scroll="#sc">Home</span><span data-scroll="#about">About</span><span
           data-scroll="#menu">Menu</span><span data-scroll="#specials">Specials</span><span>Catering</span><span
@@ -1955,7 +1980,9 @@
   </div>
   <script>
     var $ = function (id) { return document.getElementById(id) };
+    var hdr = document.querySelector('header');
     function onScroll() {
+      if (hdr) hdr.classList.toggle('scrolled', scrollY > 40);
       var gal = $('gallery'), gt = $('galTrack');
       if (gal && gt) {
         var gSpan = Math.max(1, gal.offsetHeight - innerHeight);
