@@ -1,3 +1,4 @@
+// Signature dishes & floating ingredients data for hero carousel
 var T = [
   {
     n: 'TANDOORI',
@@ -47,6 +48,7 @@ var ING = {
 T.forEach(function (t) { var im = new Image(); im.src = t.img; });
 Object.keys(ING).forEach(function (k) { var im = new Image(); im.src = ING[k]; });
 
+// Hero carousel state & deterministic pseudo-random generator
 var i = 0, busy = false;
 var $ = function (id) { return document.getElementById(id); };
 
@@ -57,10 +59,12 @@ function rnd(s) {
   };
 }
 
+// Render active dish plate image HTML
 function plateHTML(t) {
   return '<img src="' + t.img + '" alt="' + t.n + '"' + (t.round ? ' class="round"' : '') + '>';
 }
 
+// Render floating ingredient badges around the hero plate
 var P = [[46, 20, 7.5], [82, 18, 8], [86, 62, 8], [48, 68, 7.5], [64, 14, 6.5], [70, 75, 7.5]];
 
 function floats(t) {
@@ -73,12 +77,14 @@ function floats(t) {
   return h;
 }
 
+// Split title into per-character <i> spans while preserving word spaces
 function letters(n) {
   return n.split('').map(function (ch, k) {
     return '<i style="transition-delay:' + (k * 35) + 'ms">' + (ch === ' ' ? '&nbsp;' : ch) + '</i>';
   }).join('');
 }
 
+// Render active hero dish with enter transition
 function show(first) {
   var t = T[i];
   $('t').innerHTML = letters(t.n);
@@ -100,6 +106,7 @@ function show(first) {
   });
 }
 
+// Animate dish transition when scroll or arrow changes active slide
 function go(n) {
   if (n === i || busy) return;
   busy = true;
@@ -122,6 +129,7 @@ function go(n) {
   }, 650);
 }
 
+// Sync hero plate switching and horizontal gallery track with page scroll
 function span() {
   return Math.max(1, $('sc').offsetHeight - innerHeight);
 }
@@ -147,6 +155,7 @@ function jump(n) {
   scrollTo({ top: $('sc').offsetTop + (n + .5) / T.length * span(), behavior: 'smooth' });
 }
 
+// Smooth scroll controls for hero arrows and nav/footer links
 $('prev').onclick = function () { jump((i - 1 + T.length) % T.length); };
 $('next').onclick = function () { jump((i + 1) % T.length); };
 document.querySelectorAll('[data-scroll]').forEach(function (el) {
@@ -160,6 +169,7 @@ document.querySelectorAll('[data-scroll]').forEach(function (el) {
   };
 });
 
+// Contact form submission feedback
 var cform = $('cform');
 if (cform) {
   cform.onsubmit = function (e) {
@@ -168,6 +178,8 @@ if (cform) {
     cform.reset();
   };
 }
+
+// Table reservation drawer open/close and form submission
 var rmodal = $('reserveModal'), rbtn = $('openReserve'), rclose = $('closeReserve'), rback = $('reserveBackdrop'), rform = $('rform'), rmsg = $('rmsg'), rdate = $('rdate');
 if (rdate) rdate.min = new Date().toISOString().split('T')[0];
 function openReserve() {
@@ -196,6 +208,7 @@ if (rform) {
     rform.reset();
   };
 }
+// Initialize scroll listeners, first hero dish, loader fade-out, and stats counter
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 show(true);
